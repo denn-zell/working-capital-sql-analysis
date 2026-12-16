@@ -1,0 +1,12 @@
+line_item,tag,duration_quarters,priority
+inventory,InventoryNet,0,1
+inventory,InventoryFinishedGoodsNetOfReserves,0,2
+receivables,AccountsReceivableNetCurrent,0,1
+receivables,ReceivablesNetCurrent,0,2
+payables,AccountsPayableCurrent,0,1
+revenue,Revenues,4,1
+revenue,RevenueFromContractWithCustomerExcludingAssessedTax,4,2
+revenue,SalesRevenueNet,4,3
+cost_of_sales,CostOfRevenue,4,1
+cost_of_sales,CostOfGoodsAndServicesSold,4,2
+cost_of_sales,CostOfGoodsSold,4,3
