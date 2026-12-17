@@ -55,7 +55,7 @@ finance the business.
 
 [SEC Financial Statement Data Sets](https://www.sec.gov/data/financial-statement-data-sets):
 the figures from the financial statements of all XBRL filings, published quarterly.
-The pipeline uses all 47 quarterly files from 2015q1 to 2026q3 (about 30 GB unpacked)
+The pipeline uses all 47 quarterly files from 2015q1 to 2026q3 (about 24 GB unpacked)
 and keeps the 58 annual reports (10-K) of the five companies. The raw data is not part
 of the repository; [data/README.md](data/README.md) explains how to download it.
 
@@ -141,7 +141,7 @@ PowerShell for the download script.
 
    A full run takes one to two minutes. The results are written to [output](output).
 
-To analyse other companies, add them to [seeds/companies.csv](seeds/companies.csv)
+To analyze other companies, add them to [seeds/companies.csv](seeds/companies.csv)
 and, if they use tags that are not mapped yet, to
 [seeds/tag_mapping.csv](seeds/tag_mapping.csv).
 

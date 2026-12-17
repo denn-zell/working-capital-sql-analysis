@@ -1,6 +1,6 @@
 # Data
 
-The raw data is not part of this repository because of its size (about 30 GB
+The raw data is not part of this repository because of its size (about 24 GB
 unpacked). It comes from the SEC Financial Statement Data Sets:
 https://www.sec.gov/data/financial-statement-data-sets
 

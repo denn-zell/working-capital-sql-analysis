@@ -1,5 +1,5 @@
 -- Seeds: small reference tables maintained by hand in seeds/.
--- companies.csv controls which companies the pipeline analyses,
+-- companies.csv controls which companies the pipeline analyzes,
 -- tag_mapping.csv maps XBRL tags to the line items used in the KPIs.
 
 CREATE SCHEMA IF NOT EXISTS seeds;
