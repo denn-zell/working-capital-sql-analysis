@@ -38,7 +38,7 @@ One row per XBRL tag that is used for a line item.
 | `line_item` | VARCHAR | `inventory`, `receivables`, `payables`, `revenue` or `cost_of_sales` |
 | `tag` | VARCHAR | XBRL tag in the SEC data |
 | `duration_quarters` | INTEGER | 0 for balance sheet values, 4 for annual values |
-| `priority` | INTEGER | Used if a company reports several tags for one line item; lowest wins |
+| `priority` | INTEGER | Used if a company reports several tags for one line item; the lowest number wins |
 
 ## staging
 
