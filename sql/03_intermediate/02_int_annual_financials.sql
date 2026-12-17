@@ -1,14 +1,12 @@
 -- Intermediate: one row per company and fiscal year, with all line items side by side.
--- Fiscal years ending before June 15 are assigned to the previous calendar year
--- (see docs/methodology.md).
+-- Fiscal years ending in January to May are assigned to the previous calendar year,
+-- following the Compustat convention (see docs/methodology.md).
 
 CREATE OR REPLACE TABLE intermediate.annual_financials AS
 SELECT
     cik,
     ticker,
-    year(value_date)
-        - CASE WHEN value_date < make_date(year(value_date), 6, 15) THEN 1 ELSE 0 END
-        AS fiscal_year,
+    year(value_date) - CASE WHEN month(value_date) <= 5 THEN 1 ELSE 0 END AS fiscal_year,
     value_date AS period_end,
     MAX(CASE WHEN line_item = 'revenue' THEN value END) AS revenue,
     MAX(CASE WHEN line_item = 'cost_of_sales' THEN value END) AS cost_of_sales,
