@@ -1,5 +1,5 @@
 -- Raw layer: load the SEC Financial Statement Data Sets as delivered.
--- Everything is kept as text here, type casting happens in staging.
+-- Everything is kept as text here; type casting happens in staging.
 -- Source: https://www.sec.gov/data/financial-statement-data-sets
 
 CREATE SCHEMA IF NOT EXISTS raw;

@@ -2,10 +2,10 @@
 # and extracts each one into data/raw/<year>q<quarter>/.
 #
 # The SEC asks automated tools to identify themselves with a name and an
-# email address. Pass yours via -UserAgent, it is not stored anywhere.
+# email address. Pass yours via -UserAgent; it is not stored anywhere.
 #
-# Usage:
-#   .\scripts\download_sec_data.ps1 -UserAgent "Your Name your.email@example.com"
+# Usage (from the repository root):
+#   powershell -ExecutionPolicy Bypass -File .\scripts\download_sec_data.ps1 -UserAgent "Your Name your.email@example.com"
 
 param(
     [Parameter(Mandatory = $true)]
@@ -22,6 +22,7 @@ $ProgressPreference = "SilentlyContinue"
 
 $baseUrl = "https://www.sec.gov/files/dera/data/financial-statement-data-sets"
 $rawDir = Join-Path $PSScriptRoot "..\data\raw"
+New-Item -ItemType Directory -Path $rawDir -Force | Out-Null
 
 for ($year = $StartYear; $year -le $EndYear; $year++) {
     for ($quarter = 1; $quarter -le 4; $quarter++) {
