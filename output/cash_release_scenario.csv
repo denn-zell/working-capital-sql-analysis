@@ -1,0 +1,6 @@
+ticker,company_name,industry,fiscal_year,dio,best_dio,best_dio_year,cash_release_to_own_best_m,industry_median_dio,cash_release_to_industry_median_m
+AAPL,Apple,Tech Hardware,2025,10.7,5.8,2015,2966.0,,
+COST,Costco,Retail,2025,28.0,28.0,2025,0.0,,
+NKE,Nike,Consumer Goods,2025,103.3,91.8,2018,835.0,,
+TSLA,Tesla,Automotive,2025,57.3,44.7,2021,2683.0,,
+WMT,Walmart,Retail,2025,39.3,38.8,2020,733.0,,
