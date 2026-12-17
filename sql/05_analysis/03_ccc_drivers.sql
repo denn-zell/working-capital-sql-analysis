@@ -1,8 +1,8 @@
 -- Analysis: which lever drove the change in CCC compared with 2018.
 -- Each effect is the change in days that the component adds to the CCC:
 -- more inventory days or receivable days raise the CCC, more payable days lower it.
--- The three effects add up to the CCC change (up to 0.1 days of rounding
--- difference to analysis.ccc_trend, because the KPIs are rounded in the mart).
+-- The three effects add up to the CCC change. Because the KPIs are rounded in the
+-- mart, the total can differ from analysis.ccc_trend by a few tenths of a day.
 
 CREATE OR REPLACE VIEW analysis.ccc_drivers AS
 WITH baseline AS (
