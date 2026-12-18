@@ -1,6 +1,26 @@
 cik,ticker,company_name,industry
 104169,WMT,Walmart,Retail
 909832,COST,Costco,Retail
+1018724,AMZN,Amazon,Retail
+109198,TJX,TJX Companies,Retail
+354950,HD,Home Depot,Retail
 320193,AAPL,Apple,Tech Hardware
-320187,NKE,Nike,Consumer Goods
+858877,CSCO,Cisco,Tech Hardware
+1121788,GRMN,Garmin,Tech Hardware
+1002047,NTAP,NetApp,Tech Hardware
+1596532,ANET,Arista Networks,Tech Hardware
 1318605,TSLA,Tesla,Automotive
+842162,LEA,Lear,Automotive
+355811,GNTX,Gentex,Automotive
+42582,GT,Goodyear,Automotive
+1411207,ALSN,Allison Transmission,Automotive
+320187,NKE,Nike,Apparel & Footwear
+1397187,LULU,Lululemon,Apparel & Footwear
+910521,DECK,Deckers,Apparel & Footwear
+1050797,COLM,Columbia Sportswear,Apparel & Footwear
+1037038,RL,Ralph Lauren,Apparel & Footwear
+50863,INTC,Intel,Semiconductors
+97476,TXN,Texas Instruments,Semiconductors
+1045810,NVDA,NVIDIA,Semiconductors
+6281,ADI,Analog Devices,Semiconductors
+804328,QCOM,Qualcomm,Semiconductors

@@ -3,10 +3,15 @@ inventory,InventoryNet,0,1
 inventory,InventoryFinishedGoodsNetOfReserves,0,2
 receivables,AccountsReceivableNetCurrent,0,1
 receivables,ReceivablesNetCurrent,0,2
+receivables,AccountsAndOtherReceivablesNetCurrent,0,3
 payables,AccountsPayableCurrent,0,1
+payables,AccountsPayableTradeCurrent,0,2
 revenue,Revenues,4,1
 revenue,RevenueFromContractWithCustomerExcludingAssessedTax,4,2
 revenue,SalesRevenueNet,4,3
+revenue,SalesRevenueGoodsNet,4,4
+revenue,RevenueFromContractWithCustomerIncludingAssessedTax,4,5
 cost_of_sales,CostOfRevenue,4,1
 cost_of_sales,CostOfGoodsAndServicesSold,4,2
 cost_of_sales,CostOfGoodsSold,4,3
+cost_of_sales,CostOfSalesIncludingBuyingAndOccupancyCosts,4,4
