@@ -1,6 +1,6 @@
 -- Analysis: how each company's CCC compares with its industry and with all companies
 -- in the same fiscal year. A lower CCC is better, so rank 1 is the lowest CCC.
--- With few companies per industry, the industry median is only indicative.
+-- With five companies per industry, the median is based on a small peer group.
 
 CREATE SCHEMA IF NOT EXISTS analysis;
 

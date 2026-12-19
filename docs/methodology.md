@@ -33,7 +33,10 @@ was only included if:
   fiscal year end within it (no transition reports),
 - its inventory, receivables and payables figures were not restated by more than 5%
   across several years, which usually indicates a spin-off or divestiture,
-- it reports the five line items separately on its balance sheet and income statement.
+- it reports inventory, receivables, payables, revenue and cost of sales as separate
+  positions. Receivables may include other receivables (as at Walmart and Qualcomm),
+  but payables must not be combined with accrued liabilities, which would overstate
+  the DPO.
 
 Companies with large captive finance businesses (e.g. Ford, General Motors) and
 companies that do not file a 10-K with the SEC were not considered.
@@ -162,6 +165,11 @@ If the previous fiscal year is missing, no average and no KPIs are calculated.
   leads to higher inventory days than those of grocery-focused retailers, so part of
   its gap to the retail median reflects the business model, not inefficiency.
 - Automotive compares Tesla with suppliers, not with other car manufacturers.
+- Peer groups of five companies are small, so a single company can move an industry
+  median noticeably.
+- DPO depends on how a company splits its liabilities. Very low values, such as
+  Lululemon's 3.4 days in 2015, can mean that part of the amounts owed to suppliers
+  is reported in other positions.
 - When all three driver effects are only a few days, the main driver says little.
 - The cash release scenario shows how much capital is tied up compared with a
   benchmark. It is not a forecast: a company's best year may reflect a different

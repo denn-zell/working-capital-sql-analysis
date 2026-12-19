@@ -17,10 +17,10 @@ Industry medians for fiscal year 2025, in days:
 | Apparel & Footwear | 119.0 | 21.7 | 63.3 | 101.3 |
 | Semiconductors | 126.1 | 38.0 | 47.1 | 104.0 |
 
-- **The business model sets the level.** Retailers tie up almost no cash: customers pay
-  immediately, and goods stay in stock about as long as the retailers take to pay their
-  suppliers. Semiconductor and apparel companies tie up their cash for more than three
-  months, mostly in inventory.
+- **The business model sets the level.** Retailers tie up almost no cash: customers
+  pay almost immediately, and goods stay in stock about as long as the retailers take
+  to pay their suppliers. Semiconductor and apparel companies tie up their cash for
+  more than three months, mostly in inventory.
 - **After the chip shortage, inventories overshot.** The median inventory days rose
   from 95.8 (2018) to a peak of 137.4 (2024) in Semiconductors and from 30.8 to 67.5 in
   Tech Hardware, a pattern that fits the bullwhip effect: shortages lead to over-ordering,
@@ -34,7 +34,8 @@ Industry medians for fiscal year 2025, in days:
   and Texas Instruments (224.1 days) lead in 2025. Arista's inventory grew 8.5-fold
   since 2018, while its revenue grew 4.2-fold.
 - **Deckers improved the most.** Its CCC fell from 96.1 days in 2018 to 35.9 days in
-  2025, driven by faster inventory turnover in the years of HOKA's growth.
+  2025, mainly from fewer inventory days (-30.3) in the years of HOKA's growth and
+  longer payment terms with suppliers (-22.5).
 - **Cash tied up in inventory:** if every company with inventory days above its
   industry median reached the median, about $20.9 bn would be released. More than half
   of it is at Home Depot ($12.8 bn), whose broad assortment explains part of the gap to
@@ -52,7 +53,7 @@ CCC medians over time, in days:
 
 The cash figures show how much capital is tied up compared with a benchmark; they are
 not a forecast. Industry peers can have different business models, and 8 of 275
-company-years are based on later restated figures (see
+company-years are affected by later restatements (see
 [limitations](docs/methodology.md#known-limitations)).
 
 ## Companies
