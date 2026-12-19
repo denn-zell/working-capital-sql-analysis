@@ -2,6 +2,8 @@
 -- Balances are averaged over opening and closing balance. The opening balance is
 -- the closing balance of the previous fiscal year; if that year is missing, the
 -- average and the KPIs stay empty instead of using an older year.
+-- restated_inputs marks company-years where an input value (closing figures, or an
+-- opening balance) was later restated by more than 5% (see intermediate.restated_values).
 
 CREATE SCHEMA IF NOT EXISTS marts;
 
@@ -10,6 +12,7 @@ WITH balances AS (
     SELECT
         a.*,
         LAG(a.fiscal_year) OVER w AS prev_fiscal_year,
+        LAG(a.period_end) OVER w AS prev_period_end,
         LAG(a.inventory) OVER w AS opening_inventory,
         LAG(a.receivables) OVER w AS opening_receivables,
         LAG(a.payables) OVER w AS opening_payables
@@ -56,7 +59,15 @@ SELECT
     round(k.dio, 1) AS dio,
     round(k.dso, 1) AS dso,
     round(k.dpo, 1) AS dpo,
-    round(k.dio + k.dso - k.dpo, 1) AS ccc
+    round(k.dio + k.dso - k.dpo, 1) AS ccc,
+    EXISTS (
+        SELECT 1
+        FROM intermediate.restated_values AS r
+        WHERE r.cik = k.cik
+          AND (r.value_date = k.period_end
+               OR (r.value_date = k.prev_period_end
+                   AND r.line_item IN ('inventory', 'receivables', 'payables')))
+    ) AS restated_inputs
 FROM kpis AS k
 JOIN seeds.companies AS c
     ON k.cik = c.cik

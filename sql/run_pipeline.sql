@@ -14,6 +14,7 @@
 
 .read sql/03_intermediate/01_int_line_items.sql
 .read sql/03_intermediate/02_int_annual_financials.sql
+.read sql/03_intermediate/03_int_restated_values.sql
 
 .read sql/04_marts/01_working_capital_kpis.sql
 

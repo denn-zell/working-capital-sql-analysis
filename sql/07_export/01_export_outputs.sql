@@ -16,3 +16,11 @@ COPY (SELECT * FROM analysis.ccc_drivers ORDER BY ticker, fiscal_year)
 
 COPY (SELECT * FROM analysis.cash_release_scenario ORDER BY ticker)
     TO 'output/cash_release_scenario.csv' (HEADER);
+
+COPY (
+    SELECT c.ticker, c.company_name, r.line_item, r.tag, r.value_date,
+           r.min_reported, r.max_reported, r.max_difference
+    FROM intermediate.restated_values AS r
+    JOIN seeds.companies AS c USING (cik)
+    ORDER BY c.ticker, r.value_date, r.line_item
+) TO 'output/restated_values.csv' (HEADER);
