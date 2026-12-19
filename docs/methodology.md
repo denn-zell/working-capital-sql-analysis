@@ -18,6 +18,39 @@ or quotation marks are wrapped in double quotes.
   for co-registrants are excluded.
 - Analysis period: fiscal years 2015 to 2025.
 
+## Company selection
+
+The analysis covers 25 companies in five industries with five companies each, so that
+every industry has a meaningful median. Industries are assigned in `seeds/companies.csv`
+instead of using SIC codes. The SIC system dates from 1987 and is often too coarse for
+peer comparisons (Nike, for example, is classified as a manufacturer of rubber and
+plastics footwear).
+
+Besides the five initial companies, 36 candidates were screened in the data. A candidate
+was only included if:
+
+- it filed a 10-K for every fiscal year of the analysis period and never changed its
+  fiscal year end within it (no transition reports),
+- its inventory, receivables and payables figures were not restated by more than 5%
+  across several years, which usually indicates a spin-off or divestiture,
+- it reports the five line items separately on its balance sheet and income statement.
+
+Companies with large captive finance businesses (e.g. Ford, General Motors) and
+companies that do not file a 10-K with the SEC were not considered.
+
+Examples of excluded candidates:
+
+| Candidate | Reason |
+|---|---|
+| HP Inc | Separation from Hewlett Packard Enterprise in November 2015; restated values of up to 177% |
+| Aptiv, BorgWarner, Dana, Autoliv, Visteon | Spin-offs or divestitures; values restated by more than 30% over several years |
+| Target | No receivables reported on the balance sheet |
+| Micron | Payables reported only together with accrued liabilities |
+| Logitech | Receivables restated by 49% in one year |
+
+Automotive consists of Tesla and four suppliers, because the other US car manufacturers
+have captive finance businesses.
+
 ## Fiscal year assignment
 
 The `fy` field of the SEC data is not used because its definition is not stable over
@@ -39,6 +72,10 @@ year that ends in the first half of June appears as May 31.
 This label can differ from the company's own name for the year. Walmart and Nike both
 call the years in the table above "fiscal 2026".
 
+Only values dated in a company's current fiscal year-end month are used. Deckers moved
+its fiscal year end from December to March in 2014; its December values from before
+the change are therefore dropped.
+
 ## Duplicate values
 
 Every 10-K repeats the prior-year figures for comparison, so most values appear in
@@ -49,21 +86,33 @@ and as 3,113,000,000 in its 2019 10-K).
 Rule: for each company, XBRL tag and date, the value from the most recently accepted
 filing is used.
 
+## Restated values
+
+If a value used by the pipeline was reported with differences of more than 5% in
+different filings, it is listed in `output/restated_values.csv`, and the affected
+company-years are marked with `restated_inputs` in `output/working_capital_kpis.csv`.
+A company-year is affected if one of its closing figures or opening balances was
+restated. The KPIs still use the most recent figure. In the current data, 8 of 275
+company-years are marked.
+
 ## Line items
 
 | Line item | Definition |
 |---|---|
 | Inventory | Net inventory |
-| Receivables | Trade receivables, net. If a company does not report them separately (e.g. Walmart), total current receivables are used. Apple's vendor non-trade receivables are excluded because they are owed by suppliers, not customers. |
+| Receivables | Trade receivables, net. If a company does not report them separately (e.g. Walmart, Qualcomm), total current receivables are used. Apple's vendor non-trade receivables are excluded because they are owed by suppliers, not customers. |
 | Payables | Trade payables |
 | Revenue | Total revenue. Where a company reports both net sales and total revenue (e.g. Walmart, which adds membership and other income), total revenue is used. |
-| Cost of sales | Cost of revenue / cost of goods sold |
+| Cost of sales | Cost of revenue / cost of goods sold, as reported. Some retailers include buying and occupancy costs (e.g. TJX). |
 
 Companies use different XBRL tags for the same line item, and the revenue tags changed
 with the new revenue standard (ASC 606) in 2018. `seeds/tag_mapping.csv` maps each tag
 to a line item and gives it a priority. If a company reports several mapped tags for
 the same line item and date, the tag with the lowest priority number is used, e.g.
-`Revenues` before `RevenueFromContractWithCustomerExcludingAssessedTax`.
+`Revenues` before `RevenueFromContractWithCustomerExcludingAssessedTax`. Tags that only
+cover part of a line item for some companies get a low priority; Tesla, for example,
+reported automotive revenue under `SalesRevenueGoodsNet`, which is only used when a
+company reports no other revenue tag.
 
 ## KPI definitions
 
@@ -98,13 +147,21 @@ If the previous fiscal year is missing, no average and no KPIs are calculated.
 
 ## Known limitations
 
-- Because dates are rounded to month ends, 52/53-week fiscal years (Apple, Costco)
+- Because dates are rounded to month ends, 52/53-week fiscal years (e.g. Apple, Costco)
   cannot be detected. In 53-week years, revenue and cost of sales include one extra
   week, so DIO, DSO and DPO come out about 2% lower in those years.
 - Balance sheet values are year-end snapshots. They can be affected by seasonality,
   e.g. retailers close their year after the holiday season when inventory is low.
 - DPO is based on cost of sales because purchases are not reported directly.
-- Peer groups are small, so industry medians are illustrative.
+- Payables can include amounts that are not related to cost of sales, e.g. payables
+  for capital expenditures. Intel's payables more than doubled from 2018 to 2025 while
+  cost of sales grew by 27%, which raises its DPO.
+- Cost of sales is not defined the same way by every company (see TJX above), which
+  limits comparability of DIO and DPO across companies.
+- Industry peers can have different business models. Home Depot's broad assortment
+  leads to higher inventory days than those of grocery-focused retailers, so part of
+  its gap to the retail median reflects the business model, not inefficiency.
+- Automotive compares Tesla with suppliers, not with other car manufacturers.
 - When all three driver effects are only a few days, the main driver says little.
 - The cash release scenario shows how much capital is tied up compared with a
   benchmark. It is not a forecast: a company's best year may reflect a different

@@ -92,7 +92,8 @@ One row per company, line item and date, after mapping and deduplication.
 
 ### intermediate.annual_financials
 
-One row per company and fiscal year, with the line items as columns.
+One row per company and fiscal year, with the line items as columns. Only values
+dated in the company's current fiscal year-end month are used.
 
 | Column | Type | Description |
 |---|---|---|
@@ -105,6 +106,22 @@ One row per company and fiscal year, with the line items as columns.
 | `inventory` | DECIMAL(28,4) | Inventory at year end |
 | `receivables` | DECIMAL(28,4) | Receivables at year end |
 | `payables` | DECIMAL(28,4) | Payables at year end |
+
+### intermediate.restated_values
+
+One row per value used by the pipeline that was reported with differences of more than
+5% in different filings. Exported to `output/restated_values.csv`, with ticker and
+company name instead of the CIK.
+
+| Column | Type | Description |
+|---|---|---|
+| `cik` | INTEGER | Company ID |
+| `line_item` | VARCHAR | Line item |
+| `tag` | VARCHAR | XBRL tag |
+| `value_date` | DATE | Date the value refers to |
+| `min_reported` | DECIMAL(28,4) | Lowest reported amount in USD |
+| `max_reported` | DECIMAL(28,4) | Highest reported amount in USD |
+| `max_difference` | DOUBLE | Highest / lowest amount - 1 |
 
 ## marts
 
@@ -125,6 +142,7 @@ One row per company and fiscal year, 2015 to 2025. Exported to
 | `dso` | DOUBLE | Days sales outstanding |
 | `dpo` | DOUBLE | Days payables outstanding |
 | `ccc` | DOUBLE | Cash conversion cycle = DIO + DSO - DPO |
+| `restated_inputs` | BOOLEAN | True if a closing figure or opening balance of the year was later restated by more than 5% |
 
 ## analysis
 
