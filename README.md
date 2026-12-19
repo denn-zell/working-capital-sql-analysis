@@ -26,7 +26,7 @@ Industry medians for fiscal year 2025, in days:
   Tech Hardware, a pattern that fits the bullwhip effect: shortages lead to over-ordering,
   which shows up later as excess stock. In both industries, inventory is the main driver
   of the higher CCC since 2018. Apparel & Footwear also added inventory (median DIO peak
-  of 126.1 in 2023) but offset it by paying suppliers later.
+  of 126.1 in 2023) but largely offset it by paying suppliers later.
 - **Only Apple and Amazon have a negative CCC in 2025** (-71.8 and -42.2 days): their
   suppliers effectively finance their operations. Over the eleven years, only five of
   the 25 companies ever had a negative CCC.
@@ -63,13 +63,13 @@ company-years are affected by later restatements (see
 | Walmart | Apple | Tesla | Nike | Intel |
 | Costco | Cisco | Lear | Lululemon | Texas Instruments |
 | Amazon | Garmin | Gentex | Deckers (UGG, HOKA) | NVIDIA |
-| TJX (TK Maxx) | NetApp | Goodyear | Columbia Sportswear | Analog Devices |
+| TJX (T.J. Maxx, TK Maxx) | NetApp | Goodyear | Columbia Sportswear | Analog Devices |
 | Home Depot | Arista Networks | Allison Transmission | Ralph Lauren | Qualcomm |
 
-The companies were selected by screening 36 candidates in the data for complete
-filings, a stable fiscal year end, no large restatements and separately reported line
-items. The criteria and the excluded candidates are documented in the
-[methodology](docs/methodology.md#company-selection).
+Besides the five companies the project started with, 20 were selected from 36
+candidates screened in the data for complete filings, a stable fiscal year end, no
+large restatements and separately reported line items. The criteria and the excluded
+candidates are documented in the [methodology](docs/methodology.md#company-selection).
 
 ## The KPIs
 

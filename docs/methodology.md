@@ -21,18 +21,21 @@ or quotation marks are wrapped in double quotes.
 ## Company selection
 
 The analysis covers 25 companies in five industries with five companies each, so that
-every industry has a meaningful median. Industries are assigned in `seeds/companies.csv`
-instead of using SIC codes. The SIC system dates from 1987 and is often too coarse for
-peer comparisons (Nike, for example, is classified as a manufacturer of rubber and
-plastics footwear).
+every industry median is based on the same number of peers. Industries are assigned in
+`seeds/companies.csv` instead of using SIC codes. The SIC system dates from 1987 and is
+often too coarse for peer comparisons (Nike, for example, is classified as a
+manufacturer of rubber and plastics footwear).
 
-Besides the five initial companies, 36 candidates were screened in the data. A candidate
-was only included if:
+The project started with five companies (Walmart, Costco, Apple, Tesla and Nike).
+Besides these, 36 candidates were screened in the data. A candidate was only
+included if:
 
 - it filed a 10-K for every fiscal year of the analysis period and never changed its
   fiscal year end within it (no transition reports),
 - its inventory, receivables and payables figures were not restated by more than 5%
-  across several years, which usually indicates a spin-off or divestiture,
+  across several years, which usually indicates a spin-off or divestiture, and not by
+  an extreme amount in a single year. Smaller one-time restatements (at most 20% among
+  the included companies) are flagged instead (see [Restated values](#restated-values)),
 - it reports inventory, receivables, payables, revenue and cost of sales as separate
   positions. Receivables may include other receivables (as at Walmart and Qualcomm),
   but payables must not be combined with accrued liabilities, which would overstate

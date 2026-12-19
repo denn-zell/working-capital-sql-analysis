@@ -14,7 +14,7 @@ from the company's own name for the year. All values in USD millions.
 |---|---|
 | Apple 2025 | Most recent year; vendor non-trade receivables must be excluded |
 | Walmart 2025 (Walmart's fiscal 2026, ending January 2026) | Fiscal year ending in January; total revenues vs. net sales |
-| Nike 2016 (Nike's fiscal 2017, ending May 2017) | Tags used before the 2018 revenue standard change; Nike's own inventory tag |
+| Nike 2016 (Nike's fiscal 2017, ending May 2017) | Tags used before the 2018 revenue standard change; finished goods inventory tag |
 | Tesla 2018 | Value reported again, rounded, in the following year's 10-K |
 | Costco 2017 | Membership fees in total revenue; 53-week fiscal year |
 
