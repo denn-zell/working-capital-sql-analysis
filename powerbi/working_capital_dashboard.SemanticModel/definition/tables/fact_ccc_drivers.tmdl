@@ -1,0 +1,99 @@
+table fact_ccc_drivers
+	lineageTag: fd9e6183-fa88-4995-bfa3-4d1f62d98dcd
+
+	column ticker
+		dataType: string
+		lineageTag: 0ae68dd9-c4b8-4258-af60-4c36b51a26a1
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 86e6b303-ea6f-4888-b864-4228ef6a0cc3
+		summarizeBy: sum
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column inventory_effect
+		dataType: double
+		lineageTag: a5e86a43-60d7-4f71-b091-1a675a78c9df
+		summarizeBy: sum
+		sourceColumn: inventory_effect
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column receivables_effect
+		dataType: double
+		lineageTag: f75c8f1f-52d8-46bf-8714-40bf227eafed
+		summarizeBy: sum
+		sourceColumn: receivables_effect
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payables_effect
+		dataType: double
+		lineageTag: 208807eb-7df1-435f-a118-aeadb963651c
+		summarizeBy: sum
+		sourceColumn: payables_effect
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ccc_change_vs_2018
+		dataType: double
+		lineageTag: 7ff43fc3-0002-4409-bb44-4b45a0eeaccc
+		summarizeBy: sum
+		sourceColumn: ccc_change_vs_2018
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column main_driver
+		dataType: string
+		lineageTag: 0d577a5d-7c9b-40eb-b2e7-97f7f182e74a
+		summarizeBy: none
+		sourceColumn: main_driver
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_ccc_drivers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        Web.Contents(GitHubBaseUrl, [RelativePath = "output/ccc_drivers.csv"]),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    RemovedCompanyColumns = Table.RemoveColumns(PromotedHeaders, {"company_name", "industry"}),
+				    ChangedTypes = Table.TransformColumnTypes(
+				        RemovedCompanyColumns,
+				        {
+				            {"ticker", type text},
+				            {"fiscal_year", Int64.Type},
+				            {"inventory_effect", type number},
+				            {"receivables_effect", type number},
+				            {"payables_effect", type number},
+				            {"ccc_change_vs_2018", type number},
+				            {"main_driver", type text}
+				        },
+				        "en-US"
+				    ),
+				    EmptyDriverAsNull = Table.ReplaceValue(ChangedTypes, "", null, Replacer.ReplaceValue, {"main_driver"})
+				in
+				    EmptyDriverAsNull
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,199 @@
+table fact_working_capital
+	lineageTag: fd865944-a016-4ee2-a65f-d39b4c3f5be8
+
+	column ticker
+		dataType: string
+		lineageTag: 84b07aa4-737f-4b63-9397-237532406dcb
+		summarizeBy: none
+		sourceColumn: ticker
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 02c38560-e505-4f69-ae00-7f99882034b3
+		summarizeBy: sum
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_end
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ef806f13-ef5f-465c-bc63-6e7891842cdf
+		summarizeBy: none
+		sourceColumn: period_end
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column revenue
+		dataType: double
+		lineageTag: 0a001514-2c9f-42cc-9e57-175d8691d793
+		summarizeBy: sum
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_of_sales
+		dataType: double
+		lineageTag: cf1bd6d5-c988-4c48-b342-420ddce30a0b
+		summarizeBy: sum
+		sourceColumn: cost_of_sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column inventory
+		dataType: double
+		lineageTag: d1924c12-8234-4781-83a6-2c27c65fee53
+		summarizeBy: sum
+		sourceColumn: inventory
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column receivables
+		dataType: double
+		lineageTag: f459a1a5-82b0-4976-8596-f05ae56e20da
+		summarizeBy: sum
+		sourceColumn: receivables
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payables
+		dataType: double
+		lineageTag: fcd633ee-959f-490b-b983-ebce2a48d373
+		summarizeBy: sum
+		sourceColumn: payables
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_inventory
+		dataType: double
+		lineageTag: 63ea8013-551c-47da-bc4c-89556b5d25d5
+		summarizeBy: sum
+		sourceColumn: avg_inventory
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_receivables
+		dataType: double
+		lineageTag: df644f71-dc58-4ae8-8d7c-97528a00b02b
+		summarizeBy: sum
+		sourceColumn: avg_receivables
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_payables
+		dataType: double
+		lineageTag: ca9d86db-f986-4441-a17c-1da9e05dd8b9
+		summarizeBy: sum
+		sourceColumn: avg_payables
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dio
+		dataType: double
+		lineageTag: b9075455-dbd0-4f88-98c9-669e3147ca89
+		summarizeBy: sum
+		sourceColumn: dio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dso
+		dataType: double
+		lineageTag: cfe83fe5-e2cc-4b12-bd42-3b6583d792eb
+		summarizeBy: sum
+		sourceColumn: dso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dpo
+		dataType: double
+		lineageTag: 056a7388-53bd-4150-b49b-f40b781d74e0
+		summarizeBy: sum
+		sourceColumn: dpo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ccc
+		dataType: double
+		lineageTag: c9a2f142-4994-47d2-b87c-4b57b25a6979
+		summarizeBy: sum
+		sourceColumn: ccc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column restated_inputs
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 846e2f29-b828-4efe-93fe-f493aa461ffb
+		summarizeBy: none
+		sourceColumn: restated_inputs
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_working_capital = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        Web.Contents(GitHubBaseUrl, [RelativePath = "output/working_capital_kpis.csv"]),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    RemovedCompanyColumns = Table.RemoveColumns(PromotedHeaders, {"cik", "company_name", "industry"}),
+				    ChangedTypes = Table.TransformColumnTypes(
+				        RemovedCompanyColumns,
+				        {
+				            {"ticker", type text},
+				            {"fiscal_year", Int64.Type},
+				            {"period_end", type date},
+				            {"revenue", type number},
+				            {"cost_of_sales", type number},
+				            {"inventory", type number},
+				            {"receivables", type number},
+				            {"payables", type number},
+				            {"avg_inventory", type number},
+				            {"avg_receivables", type number},
+				            {"avg_payables", type number},
+				            {"dio", type number},
+				            {"dso", type number},
+				            {"dpo", type number},
+				            {"ccc", type number},
+				            {"restated_inputs", type logical}
+				        },
+				        "en-US"
+				    )
+				in
+				    ChangedTypes
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

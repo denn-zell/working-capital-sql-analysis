@@ -5,3 +5,7 @@ data/raw/
 *.duckdb
 *.duckdb.wal
 *.duckdb.tmp/
+
+# Power BI local settings and data cache
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
