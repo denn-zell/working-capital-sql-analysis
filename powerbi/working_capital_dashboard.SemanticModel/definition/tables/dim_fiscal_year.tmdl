@@ -5,7 +5,7 @@ table dim_fiscal_year
 		dataType: int64
 		formatString: 0
 		lineageTag: 87863b77-026c-4a38-a366-4210910d5e7f
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: fiscal_year
 
 		annotation SummarizationSetBy = Automatic

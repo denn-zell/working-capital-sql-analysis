@@ -1,0 +1,16 @@
+relationship f64f8fa6-03b6-91ca-d319-463c7ba73ab2
+	fromColumn: fact_working_capital.ticker
+	toColumn: dim_company.ticker
+
+relationship ea5e97d5-f520-b5ce-a45a-b5c167c1282c
+	fromColumn: fact_ccc_drivers.ticker
+	toColumn: dim_company.ticker
+
+relationship 3f0d4bf6-1d48-55d1-7e71-ab7dc487cf18
+	fromColumn: fact_working_capital.fiscal_year
+	toColumn: dim_fiscal_year.fiscal_year
+
+relationship ff57acc1-c83e-f8c0-e9f0-1ffda95ba7c6
+	fromColumn: fact_ccc_drivers.fiscal_year
+	toColumn: dim_fiscal_year.fiscal_year
+

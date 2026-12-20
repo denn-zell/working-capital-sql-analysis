@@ -3,18 +3,24 @@ table fact_ccc_drivers
 
 	column ticker
 		dataType: string
+		isHidden
 		lineageTag: 0ae68dd9-c4b8-4258-af60-4c36b51a26a1
 		summarizeBy: none
 		sourceColumn: ticker
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column fiscal_year
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 86e6b303-ea6f-4888-b864-4228ef6a0cc3
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: fiscal_year
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

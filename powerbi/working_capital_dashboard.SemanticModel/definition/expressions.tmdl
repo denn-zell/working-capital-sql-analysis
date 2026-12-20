@@ -1,0 +1,7 @@
+expression GitHubBaseUrl = "https://raw.githubusercontent.com/denn-zell/working-capital-sql-analysis/main/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: b9bb8adf-f8ee-4d99-9a60-301a5ec48b4c
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

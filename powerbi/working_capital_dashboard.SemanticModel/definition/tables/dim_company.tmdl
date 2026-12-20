@@ -5,10 +5,10 @@ table dim_company
 		dataType: int64
 		formatString: 0
 		lineageTag: 3ac95a1f-60d6-4c2e-ba1f-1e98273d8236
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: cik
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column ticker
 		dataType: string

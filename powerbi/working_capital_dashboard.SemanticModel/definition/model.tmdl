@@ -13,7 +13,6 @@ annotation PBI_ProTooling = ["DevMode"]
 
 annotation PBI_QueryOrder = ["GitHubBaseUrl","dim_company","fact_working_capital","fact_ccc_drivers","dim_fiscal_year"]
 
-ref table GitHubBaseUrl
 ref table dim_company
 ref table fact_working_capital
 ref table fact_ccc_drivers

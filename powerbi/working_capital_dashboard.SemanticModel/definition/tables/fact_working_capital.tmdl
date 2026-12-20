@@ -3,18 +3,24 @@ table fact_working_capital
 
 	column ticker
 		dataType: string
+		isHidden
 		lineageTag: 84b07aa4-737f-4b63-9397-237532406dcb
 		summarizeBy: none
 		sourceColumn: ticker
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column fiscal_year
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 02c38560-e505-4f69-ae00-7f99882034b3
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: fiscal_year
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
