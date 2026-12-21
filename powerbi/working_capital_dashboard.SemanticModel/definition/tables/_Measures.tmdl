@@ -1,0 +1,232 @@
+table _Measures
+	lineageTag: 7eacbeb7-097a-4d6c-8b3d-ae0beb19503f
+
+	/// Median days inventory outstanding of the companies in the current filter
+	measure 'Median DIO' = MEDIAN(fact_working_capital[dio])
+		formatString: 0.0
+		displayFolder: Working capital
+		lineageTag: 69c49c2e-5ff4-4a89-8116-9db0e719f951
+
+	/// Median days sales outstanding of the companies in the current filter
+	measure 'Median DSO' = MEDIAN(fact_working_capital[dso])
+		formatString: 0.0
+		displayFolder: Working capital
+		lineageTag: 2666e17a-e5dc-4488-8b7b-dbad964379a9
+
+	/// Median days payables outstanding of the companies in the current filter
+	measure 'Median DPO' = MEDIAN(fact_working_capital[dpo])
+		formatString: 0.0
+		displayFolder: Working capital
+		lineageTag: 5a705f34-9d03-4291-baf1-4a94565d6ed3
+
+	/// Median cash conversion cycle of the companies in the current filter
+	measure 'Median CCC' = MEDIAN(fact_working_capital[ccc])
+		formatString: 0.0
+		displayFolder: Working capital
+		lineageTag: 601b945e-3c47-4a63-998a-3f968503dda0
+
+	/// Change of the median DIO compared with fiscal year 2018
+	measure 'DIO vs 2018' =
+			VAR BaselineYear = 2018
+			VAR Baseline =
+				CALCULATE([Median DIO], REMOVEFILTERS(dim_fiscal_year), dim_fiscal_year[fiscal_year] = BaselineYear)
+			RETURN
+				IF(HASONEVALUE(dim_fiscal_year[fiscal_year]), [Median DIO] - Baseline)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Change vs 2018
+		lineageTag: 21c29188-a454-432e-8cab-85ef57f06c33
+
+	/// Change of the median DSO compared with fiscal year 2018
+	measure 'DSO vs 2018' =
+			VAR BaselineYear = 2018
+			VAR Baseline =
+				CALCULATE([Median DSO], REMOVEFILTERS(dim_fiscal_year), dim_fiscal_year[fiscal_year] = BaselineYear)
+			RETURN
+				IF(HASONEVALUE(dim_fiscal_year[fiscal_year]), [Median DSO] - Baseline)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Change vs 2018
+		lineageTag: 38f659da-e57f-4f23-a086-328b3a8df937
+
+	/// Change of the median DPO compared with fiscal year 2018
+	measure 'DPO vs 2018' =
+			VAR BaselineYear = 2018
+			VAR Baseline =
+				CALCULATE([Median DPO], REMOVEFILTERS(dim_fiscal_year), dim_fiscal_year[fiscal_year] = BaselineYear)
+			RETURN
+				IF(HASONEVALUE(dim_fiscal_year[fiscal_year]), [Median DPO] - Baseline)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Change vs 2018
+		lineageTag: 373363a8-eefb-4011-89e1-d8b1442fc3fe
+
+	/// Change of the median CCC compared with fiscal year 2018
+	measure 'CCC vs 2018' =
+			VAR BaselineYear = 2018
+			VAR Baseline =
+				CALCULATE([Median CCC], REMOVEFILTERS(dim_fiscal_year), dim_fiscal_year[fiscal_year] = BaselineYear)
+			RETURN
+				IF(HASONEVALUE(dim_fiscal_year[fiscal_year]), [Median CCC] - Baseline)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Change vs 2018
+		lineageTag: dbb03a3b-e997-493e-b6e6-f21834787ee6
+
+	/// Median DIO of all companies in the same industry
+	measure 'Industry Median DIO' = CALCULATE([Median DIO], REMOVEFILTERS(dim_company), VALUES(dim_company[industry]))
+		formatString: 0.0
+		displayFolder: Benchmark
+		lineageTag: b41623d9-5f38-40ed-baa0-5ac7482d64c8
+
+	/// Median DSO of all companies in the same industry
+	measure 'Industry Median DSO' = CALCULATE([Median DSO], REMOVEFILTERS(dim_company), VALUES(dim_company[industry]))
+		formatString: 0.0
+		displayFolder: Benchmark
+		lineageTag: a06224ed-bee6-4b42-92dd-2a79a03616ad
+
+	/// Median DPO of all companies in the same industry
+	measure 'Industry Median DPO' = CALCULATE([Median DPO], REMOVEFILTERS(dim_company), VALUES(dim_company[industry]))
+		formatString: 0.0
+		displayFolder: Benchmark
+		lineageTag: 2f37e1fe-8324-431f-bec6-6b861f427ea3
+
+	/// Median CCC of all companies in the same industry
+	measure 'Industry Median CCC' = CALCULATE([Median CCC], REMOVEFILTERS(dim_company), VALUES(dim_company[industry]))
+		formatString: 0.0
+		displayFolder: Benchmark
+		lineageTag: aef5f5af-be64-47c1-9446-3f810fb0d6f2
+
+	/// Rank of the company's CCC within its industry, 1 = lowest CCC
+	measure 'Rank in Industry' =
+			VAR CompanyCCC = [Median CCC]
+			VAR Peers =
+				ADDCOLUMNS(
+					CALCULATETABLE(VALUES(dim_company[ticker]), REMOVEFILTERS(dim_company), VALUES(dim_company[industry])),
+					"@ccc",
+					VAR PeerTicker = dim_company[ticker]
+					RETURN CALCULATE([Median CCC], REMOVEFILTERS(dim_company), dim_company[ticker] = PeerTicker)
+				)
+			RETURN
+				IF(
+					HASONEVALUE(dim_company[ticker]) && NOT ISBLANK(CompanyCCC),
+					COUNTROWS(FILTER(Peers, [@ccc] < CompanyCCC)) + 1
+				)
+		formatString: 0
+		displayFolder: Benchmark
+		lineageTag: d4c3ec4a-b8d9-45ea-8cbf-ddb136ba526e
+
+	/// Rank of the company's CCC among all companies, 1 = lowest CCC
+	measure 'Rank Overall' =
+			VAR CompanyCCC = [Median CCC]
+			VAR Peers =
+				ADDCOLUMNS(
+					CALCULATETABLE(VALUES(dim_company[ticker]), REMOVEFILTERS(dim_company)),
+					"@ccc",
+					VAR PeerTicker = dim_company[ticker]
+					RETURN CALCULATE([Median CCC], REMOVEFILTERS(dim_company), dim_company[ticker] = PeerTicker)
+				)
+			RETURN
+				IF(
+					HASONEVALUE(dim_company[ticker]) && NOT ISBLANK(CompanyCCC),
+					COUNTROWS(FILTER(Peers, [@ccc] < CompanyCCC)) + 1
+				)
+		formatString: 0
+		displayFolder: Benchmark
+		lineageTag: 88b391b3-b6bb-4b88-921a-ff0e3832b495
+
+	/// Number of companies in the same industry
+	measure 'Companies in Industry' = CALCULATE(DISTINCTCOUNT(dim_company[ticker]), REMOVEFILTERS(dim_company), VALUES(dim_company[industry]))
+		formatString: 0
+		displayFolder: Benchmark
+		lineageTag: f826ef5b-236f-41f1-9bc7-30dd195b95dc
+
+	/// Number of companies in the analysis
+	measure 'Companies Total' = CALCULATE(DISTINCTCOUNT(dim_company[ticker]), REMOVEFILTERS(dim_company))
+		formatString: 0
+		displayFolder: Benchmark
+		lineageTag: d47caf1e-8299-409b-aa85-f9eea7440922
+
+	/// DIO the company would reach under the selected target
+	measure 'Target DIO' =
+			VAR TargetId = SELECTEDVALUE(cash_target[target_id], 1)
+			VAR CompanyDIO = [Median DIO]
+			RETURN
+				IF(
+					HASONEVALUE(dim_company[ticker]) && NOT ISBLANK(CompanyDIO),
+					SWITCH(
+						TargetId,
+						1, IF([Companies in Industry] >= 3, [Industry Median DIO]),
+						2, CALCULATE(MIN(fact_working_capital[dio]), REMOVEFILTERS(dim_fiscal_year)),
+						3, MAX(CompanyDIO - [DIO Cut Value], 0)
+					)
+				)
+		formatString: 0.0
+		displayFolder: Cash release
+		lineageTag: e9e9e81d-5bc1-49a9-a559-ff8b3b608d73
+
+	/// Days of inventory above the selected target, never negative
+	measure 'DIO Above Target' =
+			VAR TargetDIO = [Target DIO]
+			RETURN
+				IF(NOT ISBLANK(TargetDIO), MAX([Median DIO] - TargetDIO, 0))
+		formatString: 0.0
+		displayFolder: Cash release
+		lineageTag: 1d180c60-7033-4f03-9fef-cb8bd9a700aa
+
+	/// Cash freed in USD billions if every company reached the selected DIO target
+	measure 'Cash Released' =
+			IF(
+				HASONEVALUE(dim_fiscal_year[fiscal_year]),
+				SUMX(
+					VALUES(dim_company[ticker]),
+					[DIO Above Target] / 365 * CALCULATE(SUM(fact_working_capital[cost_of_sales]))
+				) / 1000000000
+			)
+		formatString: \$#,0.0" bn"
+		displayFolder: Cash release
+		lineageTag: e831b97b-563a-4d7d-83a7-e535e93198dc
+
+	/// Cash in USD billions tied up in inventory above the industry median DIO
+	measure 'Excess Inventory Cash' = CALCULATE([Cash Released], cash_target[target_id] = 1)
+		formatString: \$#,0.0" bn"
+		displayFolder: Cash release
+		lineageTag: 16a499a9-b230-4a9e-866b-450613b55d68
+
+	/// Number of companies with inventory days above the selected target
+	measure 'Companies Above Target' = COUNTROWS(FILTER(VALUES(dim_company[ticker]), [Cash Released] > 0))
+		formatString: 0
+		displayFolder: Cash release
+		lineageTag: 2de5b8cf-3c88-4a8c-81c7-0d49c7c964a7
+
+	/// Released cash as a share of total inventory
+	measure 'Share of Inventory Released' = DIVIDE([Cash Released] * 1000000000, SUM(fact_working_capital[inventory]))
+		formatString: 0.0%
+		displayFolder: Cash release
+		lineageTag: 58f2ad81-b0f4-4bed-95db-30a1eed69ccd
+
+	/// Largest cash release of a single company in USD billions
+	measure 'Largest Lever Cash' = MAXX(VALUES(dim_company[ticker]), [Cash Released])
+		formatString: \$#,0.0" bn"
+		displayFolder: Cash release
+		lineageTag: b7b33629-161e-411c-883c-3b8fac8c4d14
+
+	/// Company with the largest cash release and its days above target
+	measure 'Largest Lever Label' =
+			VAR TopCompany =
+				TOPN(1, ADDCOLUMNS(VALUES(dim_company[ticker]), "@cash", [Cash Released]), [@cash], DESC)
+			VAR TopName = CONCATENATEX(TopCompany, CALCULATE(SELECTEDVALUE(dim_company[company_name])), " / ")
+			VAR TopGap = MAXX(TopCompany, CALCULATE([DIO Above Target]))
+			RETURN
+				IF([Largest Lever Cash] > 0, TopName & ", " & FORMAT(TopGap, "0.0", "en-US") & " days")
+		displayFolder: Cash release
+		lineageTag: dbfff806-92e6-464c-8bcf-7dcdc6989083
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

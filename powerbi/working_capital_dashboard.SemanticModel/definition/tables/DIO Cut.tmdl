@@ -1,0 +1,26 @@
+table 'DIO Cut'
+	lineageTag: 71abb17e-3897-4e00-8321-44c5a542ff25
+
+	measure 'DIO Cut Value' = SELECTEDVALUE('DIO Cut'[DIO Cut], 10)
+		formatString: 0
+		lineageTag: 63de2cc4-e9a2-4521-9c65-22889d8daf10
+
+	column 'DIO Cut'
+		formatString: 0
+		lineageTag: 41bd6597-fbd2-4326-af73-4b10cdd44704
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'DIO Cut' = calculated
+		mode: import
+		source = GENERATESERIES(0, 60, 1)
+
+	annotation PBI_Id = b2a6bbde1c4e4ae989768f97751ff431
+

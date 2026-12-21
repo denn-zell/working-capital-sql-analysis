@@ -6,6 +6,7 @@ data/raw/
 *.duckdb.wal
 *.duckdb.tmp/
 
-# Power BI local settings and data cache
+# Power BI local settings, data cache and TMDL view scratch scripts
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+**/TMDLScripts/

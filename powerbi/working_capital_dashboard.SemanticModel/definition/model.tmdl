@@ -9,14 +9,17 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
 
-annotation PBI_QueryOrder = ["GitHubBaseUrl","dim_company","fact_working_capital","fact_ccc_drivers","dim_fiscal_year"]
+annotation PBI_QueryOrder = ["GitHubBaseUrl","dim_company","fact_working_capital","fact_ccc_drivers","dim_fiscal_year","_Measures"]
 
 ref table dim_company
 ref table fact_working_capital
 ref table fact_ccc_drivers
 ref table dim_fiscal_year
+ref table _Measures
+ref table cash_target
+ref table 'DIO Cut'
 
 ref cultureInfo en-US
 

@@ -1,0 +1,28 @@
+table cash_target
+	lineageTag: 883e8adf-2fbc-4ee0-b00d-18ed0b7edc5f
+
+	column target_id
+		isHidden
+		formatString: 0
+		lineageTag: 7cd1b375-88c2-4411-8f6d-1190ff904ad9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [target_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column target
+		lineageTag: d9fd4a86-4dd7-49e3-9e4e-f48b18ee9871
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [target]
+		sortByColumn: target_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cash_target = calculated
+		mode: import
+		source = DATATABLE("target_id", INTEGER, "target", STRING, {{1, "Industry median"}, {2, "Own best year"}, {3, "Custom"}})
+
+	annotation PBI_Id = 8771ffb38ff048e29afb35e8d90c5541
+
