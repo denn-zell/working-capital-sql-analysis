@@ -218,6 +218,322 @@ table _Measures
 		displayFolder: Cash release
 		lineageTag: dbfff806-92e6-464c-8bcf-7dcdc6989083
 
+	/// Year shown in the page header, for example FY 2025 vs 2018
+	measure 'Header Year Label' = "FY " & SELECTEDVALUE(dim_fiscal_year[fiscal_year]) & " vs 2018"
+		displayFolder: Labels
+		lineageTag: cf91a170-fd09-444f-bd3d-7796dd0fd64f
+
+	/// Change of the CCC vs 2018 as text with an arrow
+	measure 'CCC vs 2018 Label' =
+			VAR Change = [CCC vs 2018]
+			VAR Arrow = IF(Change > 0, "▲ ", IF(Change < 0, "▼ "))
+			RETURN
+				SWITCH(
+					TRUE(),
+					SELECTEDVALUE(dim_fiscal_year[fiscal_year]) = 2018, "Baseline year",
+					NOT ISBLANK(Change), Arrow & FORMAT(ABS(Change), "0.0", "en-US") & " days vs 2018"
+				)
+		displayFolder: Labels
+		lineageTag: e721d33c-938e-46f9-9932-28828479c377
+
+	/// Change of the DIO vs 2018 as text with an arrow
+	measure 'DIO vs 2018 Label' =
+			VAR Change = [DIO vs 2018]
+			VAR Arrow = IF(Change > 0, "▲ ", IF(Change < 0, "▼ "))
+			RETURN
+				SWITCH(
+					TRUE(),
+					SELECTEDVALUE(dim_fiscal_year[fiscal_year]) = 2018, "Baseline year",
+					NOT ISBLANK(Change), Arrow & FORMAT(ABS(Change), "0.0", "en-US") & " days vs 2018"
+				)
+		displayFolder: Labels
+		lineageTag: eebda29f-534f-4faf-884c-69dd587051ad
+
+	/// Change of the DSO vs 2018 as text with an arrow
+	measure 'DSO vs 2018 Label' =
+			VAR Change = [DSO vs 2018]
+			VAR Arrow = IF(Change > 0, "▲ ", IF(Change < 0, "▼ "))
+			RETURN
+				SWITCH(
+					TRUE(),
+					SELECTEDVALUE(dim_fiscal_year[fiscal_year]) = 2018, "Baseline year",
+					NOT ISBLANK(Change), Arrow & FORMAT(ABS(Change), "0.0", "en-US") & " days vs 2018"
+				)
+		displayFolder: Labels
+		lineageTag: 49d7cea9-3c47-4869-8565-873ed57aae7a
+
+	/// Change of the DPO vs 2018 as text with an arrow
+	measure 'DPO vs 2018 Label' =
+			VAR Change = [DPO vs 2018]
+			VAR Arrow = IF(Change > 0, "▲ ", IF(Change < 0, "▼ "))
+			RETURN
+				SWITCH(
+					TRUE(),
+					SELECTEDVALUE(dim_fiscal_year[fiscal_year]) = 2018, "Baseline year",
+					NOT ISBLANK(Change), Arrow & FORMAT(ABS(Change), "0.0", "en-US") & " days vs 2018"
+				)
+		displayFolder: Labels
+		lineageTag: ac94457e-58a8-4fab-800a-b1e48bef2dc0
+
+	/// Industry median CCC as text for the KPI cards
+	measure 'Industry Median CCC Label' = "industry median " & FORMAT([Industry Median CCC], "0.0", "en-US")
+		displayFolder: Labels
+		lineageTag: 9c8cd26e-7b16-42e8-a25e-1faec67f3d1e
+
+	/// Industry median DIO as text for the KPI cards
+	measure 'Industry Median DIO Label' = "industry median " & FORMAT([Industry Median DIO], "0.0", "en-US")
+		displayFolder: Labels
+		lineageTag: e526c06c-6c83-42d8-8116-d47554f8b9ac
+
+	/// Industry median DSO as text for the KPI cards
+	measure 'Industry Median DSO Label' = "industry median " & FORMAT([Industry Median DSO], "0.0", "en-US")
+		displayFolder: Labels
+		lineageTag: 965ae6b2-ceed-4f07-a6ce-1198675a5fe1
+
+	/// Industry median DPO as text for the KPI cards
+	measure 'Industry Median DPO Label' = "industry median " & FORMAT([Industry Median DPO], "0.0", "en-US")
+		displayFolder: Labels
+		lineageTag: 28ed1d89-ff6b-42da-be87-79007a9e2503
+
+	/// Name and industry of the selected company
+	measure 'Company Title' =
+			IF(
+				HASONEVALUE(dim_company[ticker]),
+				SELECTEDVALUE(dim_company[company_name]) & " · " & SELECTEDVALUE(dim_company[industry]),
+				"Select a company"
+			)
+		displayFolder: Labels
+		lineageTag: 11c15a1f-fad4-4b2e-b4c4-33c9ae82c360
+
+	/// Rank of the selected company in its industry and overall
+	measure 'Company Rank Label' =
+			IF(
+				HASONEVALUE(dim_company[ticker]),
+				"Rank " & [Rank in Industry] & " of " & [Companies in Industry] & " in industry · "
+					& [Rank Overall] & " of " & [Companies Total] & " overall · 1 = lowest CCC"
+			)
+		displayFolder: Labels
+		lineageTag: be2c16da-17b4-43e5-bcd8-cab7b11a6125
+
+	/// CCC in 2018 and in the selected year, shown above the driver chart
+	measure 'Driver Subtitle' =
+			VAR CurrentCCC = [Median CCC]
+			VAR BaselineCCC = CurrentCCC - [CCC vs 2018]
+			RETURN
+				IF(
+					HASONEVALUE(dim_company[ticker]) && NOT ISBLANK([CCC vs 2018]),
+					"CCC " & FORMAT(BaselineCCC, "0.0", "en-US") & " → " & FORMAT(CurrentCCC, "0.0", "en-US")
+						& " days, FY 2018 → FY " & SELECTEDVALUE(dim_fiscal_year[fiscal_year])
+				)
+		displayFolder: Labels
+		lineageTag: f49e101b-f32f-4c6b-aa05-566618d1d471
+
+	/// Subtitle of the benchmark page with the highlighted company
+	measure 'Benchmark Subtitle' =
+			VAR Highlighted = SELECTEDVALUE(highlight_company[company_name])
+			RETURN
+				"CCC by company and fiscal year, grouped by industry."
+					& IF(NOT ISBLANK(Highlighted), " " & Highlighted & " highlighted.")
+		displayFolder: Labels
+		lineageTag: 1e58fb7f-f40e-4bb6-9d33-9d1e5a1d0ee8
+
+	/// Explains the diagonal line in the inventory vs supplier financing chart
+	measure 'Supplier Financed Label' =
+			VAR Gaps =
+				FILTER(
+					ADDCOLUMNS(VALUES(dim_company[ticker]), "@gap", [Median DPO] - [Median DIO]),
+					[@gap] > 0
+				)
+			VAR Leaders = TOPN(2, Gaps, [@gap], DESC)
+			VAR LeaderNames = CONCATENATEX(Leaders, CALCULATE(SELECTEDVALUE(dim_company[company_name])), " and ", [@gap], DESC)
+			VAR CompanyCount = COUNTROWS(Gaps)
+			RETURN
+				IF(
+					CompanyCount > 0,
+					"Above the line (DPO > DIO), suppliers finance the entire inventory: " & CompanyCount & " of "
+						& COUNTROWS(VALUES(dim_company[ticker])) & " companies, led by " & LeaderNames & ".",
+					"No company has a DPO above its DIO."
+				)
+		displayFolder: Labels
+		lineageTag: 29871d7d-48af-427d-8436-9c34c01f898b
+
+	/// Number of companies in the current filter, for the KPI cards
+	measure 'Companies In Filter Label' = "of " & COUNTROWS(VALUES(dim_company[ticker]))
+		displayFolder: Labels
+		lineageTag: 4292acef-dea2-428b-acd4-0579b8ddd807
+
+	/// Number of companies already at or below the DIO target
+	measure 'Companies At Target Label' = (COUNTROWS(VALUES(dim_company[ticker])) - [Companies Above Target]) & " already at or below"
+		displayFolder: Labels
+		lineageTag: 41b3da29-e628-4ec8-b718-22ba23d0af22
+
+	/// Released cash as a share of inventory, as text
+	measure 'Share Released Label' = FORMAT([Share of Inventory Released], "0.0%", "en-US") & " of total inventory"
+		displayFolder: Labels
+		lineageTag: 3379cffb-29e5-4415-aa84-a2a2de2ca819
+
+	/// Red if the CCC change raises the CCC, green if it lowers it
+	measure 'Color CCC vs 2018' =
+			VAR Change = [CCC vs 2018]
+			RETURN
+				IF(Change > 0, "#F87171", IF(Change < 0, "#4ADE80", "#94A3B8"))
+		displayFolder: Colors
+		lineageTag: 641506b0-4cdf-43ae-aaaf-414a2eaa104f
+
+	/// Red if the DIO change raises the CCC, green if it lowers it
+	measure 'Color DIO vs 2018' =
+			VAR Change = [DIO vs 2018]
+			RETURN
+				IF(Change > 0, "#F87171", IF(Change < 0, "#4ADE80", "#94A3B8"))
+		displayFolder: Colors
+		lineageTag: e63a6f4b-9a49-4600-ad66-3bf4ece98f52
+
+	/// Red if the DSO change raises the CCC, green if it lowers it
+	measure 'Color DSO vs 2018' =
+			VAR Change = [DSO vs 2018]
+			RETURN
+				IF(Change > 0, "#F87171", IF(Change < 0, "#4ADE80", "#94A3B8"))
+		displayFolder: Colors
+		lineageTag: 4fd60fb3-9123-4b6a-b05b-60d0138a4138
+
+	/// Red if the DPO change raises the CCC, green if it lowers it
+	measure 'Color DPO vs 2018' =
+			VAR Change = [DPO vs 2018]
+			RETURN
+				IF(Change > 0, "#4ADE80", IF(Change < 0, "#F87171", "#94A3B8"))
+		displayFolder: Colors
+		lineageTag: 2635ef55-3c68-4fa8-a698-5ae61d6cf870
+
+	/// Cyan for the highlighted company, gray for all others
+	measure 'Color Highlight' =
+			IF(
+				SELECTEDVALUE(dim_company[ticker]) = SELECTEDVALUE(highlight_company[ticker]),
+				"#22D3EE",
+				"#64748B"
+			)
+		displayFolder: Colors
+		lineageTag: 4797abee-5ec6-4e4d-b5b3-a51edda40182
+
+	/// Dark text on bright heatmap cells, cyan for the highlighted company
+	measure 'Color Heatmap Text' =
+			VAR CellCCC = [Median CCC]
+			VAR IsHighlighted = SELECTEDVALUE(dim_company[ticker]) = SELECTEDVALUE(highlight_company[ticker])
+			RETURN
+				IF(CellCCC >= 140, "#0B1120", IF(IsHighlighted, "#22D3EE", "#F1F5F9"))
+		displayFolder: Colors
+		lineageTag: 795650a5-815c-4968-9d82-8e5727388d18
+
+	/// Red for a higher CCC than in 2018, green for a lower one
+	measure 'Color Movers' = IF([CCC vs 2018] > 0, "#F87171", "#4ADE80")
+		displayFolder: Colors
+		lineageTag: b6db7e77-85fd-4245-ae6c-aa0365b8ecef
+
+	/// Cyan for the company with the largest amount, gray for all others
+	measure 'Color Excess Cash Bar' =
+			VAR Largest = MAXX(ALLSELECTED(dim_company[company_name]), [Excess Inventory Cash])
+			RETURN
+				IF([Excess Inventory Cash] = Largest, "#22D3EE", "#64748B")
+		displayFolder: Colors
+		lineageTag: 88f37e4b-0cef-4c4c-b433-270a36c23cc4
+
+	/// Cyan for the company with the largest amount, gray for all others
+	measure 'Color Cash Released Bar' =
+			VAR Largest = MAXX(ALLSELECTED(dim_company[company_name]), [Cash Released])
+			RETURN
+				IF([Cash Released] = Largest, "#22D3EE", "#64748B")
+		displayFolder: Colors
+		lineageTag: 5f66fb3c-52cf-4cd4-a450-28f6aaa5b810
+
+	/// Median CCC for each line of the trend chart: all companies or one industry
+	measure 'CCC Series' =
+			VAR Series = SELECTEDVALUE(ccc_series[series])
+			RETURN
+				SWITCH(
+					TRUE(),
+					Series = "All companies", CALCULATE([Median CCC], REMOVEFILTERS(dim_company)),
+					Series IN VALUES(dim_company[industry]), CALCULATE([Median CCC], REMOVEFILTERS(dim_company), dim_company[industry] = Series)
+				)
+		formatString: 0.0
+		displayFolder: Visual helpers
+		lineageTag: 19cd11f9-af52-47c1-b699-35b61a8601f9
+
+	/// 1 for the five largest increases and the five largest decreases of the CCC since 2018
+	measure 'Mover Flag' =
+			VAR CurrentChange = [CCC vs 2018]
+			VAR Changes = ADDCOLUMNS(ALLSELECTED(dim_company[company_name]), "@change", [CCC vs 2018])
+			VAR Higher = COUNTROWS(FILTER(Changes, [@change] > CurrentChange))
+			VAR Lower = COUNTROWS(FILTER(Changes, [@change] < CurrentChange))
+			RETURN
+				IF(
+					NOT ISBLANK(CurrentChange)
+						&& ((CurrentChange > 0 && Higher < 5) || (CurrentChange < 0 && Lower < 5)),
+					1,
+					0
+				)
+		formatString: 0
+		displayFolder: Visual helpers
+		lineageTag: 5990b2ae-de9a-4c2d-ba10-910ee301112b
+
+	/// Effect of inventory, receivables and payables on the CCC change since 2018
+	measure 'Driver Effect' =
+			VAR Step = SELECTEDVALUE(driver_step[step_id])
+			RETURN
+				IF(
+					HASONEVALUE(dim_company[ticker]) && HASONEVALUE(dim_fiscal_year[fiscal_year]),
+					SWITCH(
+						Step,
+						1, SUM(fact_ccc_drivers[inventory_effect]),
+						2, SUM(fact_ccc_drivers[receivables_effect]),
+						3, SUM(fact_ccc_drivers[payables_effect]),
+						[CCC vs 2018]
+					)
+				)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Visual helpers
+		lineageTag: 2137059d-3186-448f-92cf-3812e7619ade
+
+	/// Value column of the key figures table on the company page
+	measure 'Key Figure Value' =
+			VAR Figure = SELECTEDVALUE(key_figure[figure_id])
+			VAR PeriodEnd = MAX(fact_working_capital[period_end])
+			VAR HasRestatement = CALCULATE(COUNTROWS(fact_working_capital), fact_working_capital[restated_inputs] = TRUE()) > 0
+			RETURN
+				IF(
+					HASONEVALUE(dim_company[ticker]) && HASONEVALUE(dim_fiscal_year[fiscal_year]),
+					SWITCH(
+						Figure,
+						1, FORMAT(SUM(fact_working_capital[revenue]) / 1000000000, "$#,0.00", "en-US") & " bn",
+						2, FORMAT(SUM(fact_working_capital[cost_of_sales]) / 1000000000, "$#,0.00", "en-US") & " bn",
+						3, FORMAT(SUM(fact_working_capital[inventory]) / 1000000, "$#,0", "en-US") & " m",
+						4, FORMAT(PeriodEnd, "MMMM", "en-US"),
+						5, IF(HasRestatement, "Yes", "None")
+					)
+				)
+		displayFolder: Visual helpers
+		lineageTag: a2fc8fa4-3bea-49a6-aa21-bc1004fb8518
+
+	/// Note column of the key figures table on the company page
+	measure 'Key Figure Note' =
+			VAR Figure = SELECTEDVALUE(key_figure[figure_id])
+			VAR PeriodEnd = MAX(fact_working_capital[period_end])
+			VAR Revenue = SUM(fact_working_capital[revenue])
+			VAR Revenue2018 = CALCULATE(SUM(fact_working_capital[revenue]), REMOVEFILTERS(dim_fiscal_year), dim_fiscal_year[fiscal_year] = 2018)
+			VAR HasRestatement = CALCULATE(COUNTROWS(fact_working_capital), fact_working_capital[restated_inputs] = TRUE()) > 0
+			RETURN
+				IF(
+					HASONEVALUE(dim_company[ticker]) && HASONEVALUE(dim_fiscal_year[fiscal_year]),
+					SWITCH(
+						Figure,
+						1, IF(SELECTEDVALUE(dim_fiscal_year[fiscal_year]) <> 2018, FORMAT(DIVIDE(Revenue, Revenue2018), "0.0", "en-US") & "× since 2018"),
+						3, "year end",
+						4, "FY " & SELECTEDVALUE(dim_fiscal_year[fiscal_year]) & " = " & FORMAT(EDATE(PeriodEnd, -12) + 1, "MMM yyyy", "en-US")
+							& " – " & FORMAT(PeriodEnd, "MMM yyyy", "en-US"),
+						5, IF(HasRestatement, "an input was later restated by more than 5%", "no input changed by more than 5%")
+					)
+				)
+		displayFolder: Visual helpers
+		lineageTag: 34888fa8-1877-400e-8178-6df36e7ef6dd
+
 	partition _Measures = m
 		mode: import
 		source =

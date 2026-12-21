@@ -1,0 +1,22 @@
+table key_figure
+	lineageTag: 00c87801-7638-4ff8-a535-384a85e127e0
+
+	column figure_id
+		isHidden
+		formatString: 0
+		lineageTag: 140eb348-b981-46d9-aff4-84818aa79ad7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [figure_id]
+
+	column figure
+		lineageTag: 3060687b-8486-4ff4-8270-32b9bf59df44
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [figure]
+		sortByColumn: figure_id
+
+	partition key_figure = calculated
+		mode: import
+		source = DATATABLE("figure_id", INTEGER, "figure", STRING, {{1, "Revenue"}, {2, "Cost of sales"}, {3, "Inventory"}, {4, "Fiscal year end"}, {5, "Restated inputs"}})
+

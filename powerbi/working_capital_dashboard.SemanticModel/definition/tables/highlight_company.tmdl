@@ -1,0 +1,20 @@
+table highlight_company
+	lineageTag: 492f4ce0-5ed2-43bc-8aa9-6a525b4ddecb
+
+	column ticker
+		isHidden
+		lineageTag: 5d2b5989-8f48-47b8-a3e4-c7cbe581b758
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ticker]
+
+	column company_name
+		lineageTag: 817f1bbd-fd2d-4771-9e0c-db071fb68a7b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [company_name]
+
+	partition highlight_company = calculated
+		mode: import
+		source = SELECTCOLUMNS(dim_company, "ticker", dim_company[ticker], "company_name", dim_company[company_name])
+

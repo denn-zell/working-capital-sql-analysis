@@ -20,6 +20,10 @@ ref table dim_fiscal_year
 ref table _Measures
 ref table cash_target
 ref table 'DIO Cut'
+ref table ccc_series
+ref table driver_step
+ref table key_figure
+ref table highlight_company
 
 ref cultureInfo en-US
 

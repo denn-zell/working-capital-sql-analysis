@@ -1,0 +1,22 @@
+table driver_step
+	lineageTag: 9c2332fb-45cb-414a-90bf-5e15c905df7d
+
+	column step_id
+		isHidden
+		formatString: 0
+		lineageTag: c9f5f3c7-bfa0-4c2c-ad16-f7e9dfe2772e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [step_id]
+
+	column driver
+		lineageTag: 0f8d64e4-9763-4884-b9ad-b3042cff168c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [driver]
+		sortByColumn: step_id
+
+	partition driver_step = calculated
+		mode: import
+		source = DATATABLE("step_id", INTEGER, "driver", STRING, {{1, "Inventory"}, {2, "Receivables"}, {3, "Payables"}})
+

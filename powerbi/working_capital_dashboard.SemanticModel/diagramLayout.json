@@ -97,6 +97,58 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 86
+          },
+          "nodeIndex": "ccc_series",
+          "nodeLineageTag": "8a6a5e02-4225-44db-970c-5c70727dedb6",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 86
+          },
+          "nodeIndex": "driver_step",
+          "nodeLineageTag": "d261f3d8-1c5f-43c1-bece-7d86d1b7f782",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 86
+          },
+          "nodeIndex": "highlight_company",
+          "nodeLineageTag": "7ca84b74-1508-419a-825f-138925e34277",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 86
+          },
+          "nodeIndex": "key_figure",
+          "nodeLineageTag": "72f542a8-2a8e-4c8e-b4d7-986f4146d1bf",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

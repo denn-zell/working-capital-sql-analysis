@@ -1,0 +1,22 @@
+table ccc_series
+	lineageTag: 155183df-09eb-4cff-9164-7e48a57e2471
+
+	column series_id
+		isHidden
+		formatString: 0
+		lineageTag: 3da82e9c-3a9b-4f9e-be7d-cded69e26561
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [series_id]
+
+	column series
+		lineageTag: 34762327-a1e9-49a1-8f86-0c50f69615dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [series]
+		sortByColumn: series_id
+
+	partition ccc_series = calculated
+		mode: import
+		source = DATATABLE("series_id", INTEGER, "series", STRING, {{0, "All companies"}, {1, "Retail"}, {2, "Automotive"}, {3, "Tech Hardware"}, {4, "Apparel & Footwear"}, {5, "Semiconductors"}})
+
