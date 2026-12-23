@@ -189,11 +189,11 @@ table _Measures
 		displayFolder: Cash release
 		lineageTag: 16a499a9-b230-4a9e-866b-450613b55d68
 
-	/// Number of companies with inventory days above the selected target
-	measure 'Companies Above Target' = COUNTROWS(FILTER(VALUES(dim_company[ticker]), [Cash Released] > 0))
+	/// Companies whose inventory days are above the selected target
+	measure 'Companies Above Target' = COUNTROWS(FILTER(VALUES(dim_company[ticker]), [Cash Released] > 0)) + 0
 		formatString: 0
 		displayFolder: Cash release
-		lineageTag: 2de5b8cf-3c88-4a8c-81c7-0d49c7c964a7
+		lineageTag: 780c3224-4353-403d-8d02-26fde5cbd213
 
 	/// Released cash as a share of total inventory
 	measure 'Share of Inventory Released' = DIVIDE([Cash Released] * 1000000000, SUM(fact_working_capital[inventory]))
@@ -357,10 +357,10 @@ table _Measures
 		displayFolder: Labels
 		lineageTag: 29871d7d-48af-427d-8436-9c34c01f898b
 
-	/// Number of companies in the current filter, for the KPI cards
+	/// Number of companies in the current selection, shown right after the companies above target
 	measure 'Companies In Filter Label' = "of " & COUNTROWS(VALUES(dim_company[ticker]))
 		displayFolder: Labels
-		lineageTag: 4292acef-dea2-428b-acd4-0579b8ddd807
+		lineageTag: 4c1b30e3-3fa3-4b26-9bf2-791a9ed1e9f4
 
 	/// Number of companies already at or below the DIO target
 	measure 'Companies At Target Label' = (COUNTROWS(VALUES(dim_company[ticker])) - [Companies Above Target]) & " already at or below"
@@ -683,6 +683,109 @@ table _Measures
 				)
 		displayFolder: Visual helpers
 		lineageTag: 54b80fb9-7459-406d-834e-ac279a0715aa
+		dataCategory: ImageUrl
+
+	/// Describes the selected target, for example target: industry median DIO
+	measure 'Target Label' =
+			SWITCH(
+				SELECTEDVALUE(cash_target[target_id], 1),
+				1, "target: industry median DIO",
+				2, "target: own best year since 2015",
+				3, "target: current DIO minus " & [DIO Cut Value] & " days"
+			)
+		displayFolder: Labels
+		lineageTag: f06080b9-5f9d-416c-a30e-209bb24a410e
+
+	/// Second line below the largest single lever
+	measure 'Largest Lever Note' = IF([Largest Lever Cash] > 0, "above its target")
+		displayFolder: Labels
+		lineageTag: 0c945665-99cb-4ba6-959b-39f1158678eb
+
+	/// Note in the header of the cash release page
+	measure 'Scenario Note' = [Fiscal Year Label] & " · scenario"
+		displayFolder: Labels
+		lineageTag: f013e6f2-d7c2-4b9b-93e1-fbca33f9c731
+
+	/// Red for companies above their target, gray for all others
+	measure 'Color Days Above Target' = IF([DIO Above Target] > 0, "#F87171", "#64748B")
+		displayFolder: Colors
+		lineageTag: 1f3d4905-ac66-4b0c-9f2d-e626267910a9
+
+	/// SVG bar for the cash released per company, companies without a gap show a short note instead
+	measure 'Cash Released Bar' =
+			VAR Cash = [Cash Released]
+			VAR LargestCash = MAXX(ALLSELECTED(dim_company[company_name]), [Cash Released])
+			VAR DaysToTarget = [Median DIO] - [Target DIO]
+			VAR BarWidth = MAX(DIVIDE(Cash, LargestCash) * 436, 3)
+			VAR BarColor = SUBSTITUTE([Color Cash Released Bar], "#", "%23")
+			VAR CashLabel =
+				IF(
+					Cash >= 1,
+					"$" & FORMAT(Cash, "0.0", "en-US") & " bn",
+					"$" & FORMAT(Cash * 1000, "0", "en-US") & " m"
+				)
+			// companies without a gap are sorted by their distance to the target
+			VAR SortKey = FORMAT(Cash, "00000.0000", "en-US") & "-" & FORMAT(DaysToTarget + 1000, "0000.0", "en-US")
+			RETURN
+				IF(
+					NOT ISBLANK(DaysToTarget),
+					"data:image/svg+xml;utf8,<svg id='c" & SortKey
+						& "' xmlns='http://www.w3.org/2000/svg' width='526' height='20' viewBox='0 0 526 20'>"
+						& IF(
+							Cash > 0,
+							"<rect x='0' y='3' width='" & FORMAT(BarWidth, "0.0", "en-US")
+								& "' height='15' rx='4' fill='" & BarColor & "'/>"
+								& "<text x='" & FORMAT(BarWidth + 7, "0.0", "en-US")
+								& "' y='16.7' fill='%23F1F5F9' font-family='Segoe UI' font-size='16' font-weight='600'>"
+								& CashLabel & "</text>",
+							"<text x='0' y='16' fill='%2364748B' font-family='Segoe UI' font-size='15'>at or below target</text>"
+						)
+						& "</svg>"
+				)
+		displayFolder: Visual helpers
+		lineageTag: 00af8eb6-92ed-4b6e-a957-d5516594cae8
+		dataCategory: ImageUrl
+
+	/// Tells the user whether the slider has an effect with the selected target
+	measure 'Slider Hint' =
+			IF(
+				SELECTEDVALUE(cash_target[target_id], 1) = 3,
+				"Drag the slider or type a number",
+				"Click Custom to use this slider"
+			)
+		displayFolder: Labels
+		lineageTag: 7d04d43f-41ab-4785-96ce-1ecc37c8e63f
+
+	/// Cyan while the slider is in use, otherwise gray
+	measure 'Color Slider Hint' = IF(SELECTEDVALUE(cash_target[target_id], 1) = 3, "#22D3EE", "#94A3B8")
+		displayFolder: Colors
+		lineageTag: 4b920916-d27c-43c5-9ca3-1678398582e7
+
+	/// SVG bar for the days above target, companies without a gap show how far they are below
+	measure 'Days Above Target Bar' =
+			VAR DaysToTarget = [Median DIO] - [Target DIO]
+			VAR LargestGap = MAXX(ALLSELECTED(dim_company[company_name]), [DIO Above Target])
+			VAR BarWidth = MAX(DIVIDE([DIO Above Target], LargestGap) * 226, 3)
+			VAR BelowLabel = IF(DaysToTarget > -0.05, "at target", FORMAT(-DaysToTarget, "0.0", "en-US") & " below")
+			VAR SortKey = FORMAT(DaysToTarget + 1000, "0000.00", "en-US")
+			RETURN
+				IF(
+					NOT ISBLANK(DaysToTarget),
+					"data:image/svg+xml;utf8,<svg id='c" & SortKey
+						& "' xmlns='http://www.w3.org/2000/svg' width='300' height='20' viewBox='0 0 300 20'>"
+						& IF(
+							DaysToTarget > 0,
+							"<rect x='0' y='3' width='" & FORMAT(BarWidth, "0.0", "en-US")
+								& "' height='15' rx='4' fill='%23F87171'/>"
+								& "<text x='" & FORMAT(BarWidth + 7, "0.0", "en-US")
+								& "' y='16.7' fill='%23F1F5F9' font-family='Segoe UI' font-size='16' font-weight='600'>"
+								& FORMAT(DaysToTarget, "0.0", "en-US") & "</text>",
+							"<text x='0' y='16' fill='%2364748B' font-family='Segoe UI' font-size='15'>" & BelowLabel & "</text>"
+						)
+						& "</svg>"
+				)
+		displayFolder: Visual helpers
+		lineageTag: d934b305-32ec-4697-99df-77a218689e94
 		dataCategory: ImageUrl
 
 	partition _Measures = m
