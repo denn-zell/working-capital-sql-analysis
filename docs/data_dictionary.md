@@ -40,6 +40,18 @@ One row per XBRL tag that is used for a line item.
 | `duration_quarters` | INTEGER | 0 for balance sheet values, 4 for annual values |
 | `priority` | INTEGER | Used if a company reports several tags for one line item; the lowest number wins |
 
+### seeds.excluded_values
+
+One row per value in the SEC data that is known to be wrong (see methodology).
+
+| Column | Type | Description |
+|---|---|---|
+| `adsh` | VARCHAR | Filing that contains the value |
+| `ticker` | VARCHAR | Company, only for readability |
+| `tag` | VARCHAR | XBRL tag |
+| `value_date` | DATE | Date of the value in the SEC data |
+| `reason` | VARCHAR | Why the value is excluded |
+
 ## staging
 
 ### staging.filings
@@ -63,7 +75,8 @@ One row per annual report (10-K or 10-K/A) of the companies in `seeds.companies`
 
 ### staging.financial_values
 
-One row per consolidated USD value reported in these filings.
+One row per consolidated USD value reported in these filings, without the values in
+`seeds.excluded_values`.
 
 | Column | Type | Description |
 |---|---|---|
@@ -157,6 +170,7 @@ Views on top of `marts.working_capital_kpis`, each exported to `output/`.
 
 ## tests
 
-| Table | Content |
+| Object | Content |
 |---|---|
 | `tests.results` | One row per data test with the number of failing rows |
+| `tests.filing_reconciliation` | One row per value used in the KPIs, compared with the company's own 10-K for that fiscal year |

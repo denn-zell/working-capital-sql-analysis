@@ -1,9 +1,11 @@
 # Validation
 
-The pipeline output was checked against the original 10-K filings in two rounds:
+The pipeline output was checked against the original 10-K filings in three rounds:
 first for one fiscal year of each of the five initial companies, then for five
 company-years that cover the special cases added with the expansion to 25 companies.
-In total, 50 values from ten company-years were compared.
+In these two rounds, 50 values from ten company-years were compared by hand with the
+published reports. In the third round, a query compared all 1,375 values used in the
+KPIs with the company's own 10-K for the same year.
 
 Fiscal years follow the convention described in the methodology, so they can differ
 from the company's own name for the year. All values in USD millions.
@@ -83,6 +85,42 @@ from the company's own name for the year. All values in USD millions.
 | NVIDIA 2025 | Inventory | 21,403 | 21,403 | yes |
 | NVIDIA 2025 | Receivables | 38,466 | 38,466 | yes |
 | NVIDIA 2025 | Payables | 9,812 | 9,812 | yes |
+
+## Round 3: all values
+
+`sql/06_tests/02_filing_reconciliation.sql` compares every revenue, cost of sales,
+inventory, receivables and payables figure in the KPI table (25 companies x 11 years x 5
+line items) with the figure in the company's own 10-K for that fiscal year:
+
+| Result | Values |
+|---|---|
+| Identical | 1,313 |
+| Difference below 0.05% (rounding in a later filing) | 25 |
+| Changed by the company in a later filing | 37 |
+| **Total** | **1,375** |
+
+Twelve of the 37 changes are larger than 1% (in USD millions):
+
+| Company-year | Line item | Own 10-K | Later 10-K (used) | Difference |
+|---|---|---|---|---|
+| Texas Instruments 2021 | Payables | 653 | 571 | -12.6% |
+| Amazon 2015 | Receivables | 6,423 | 5,654 | -12.0% |
+| Apple 2017 | Payables | 49,049 | 44,242 | -9.8% |
+| NVIDIA 2020 | Payables | 1,201 | 1,149 | -4.3% |
+| NetApp 2017 | Receivables | 1,009 | 1,047 | +3.8% |
+| NetApp 2017 | Inventory | 126 | 122 | -3.2% |
+| Analog Devices 2017 | Revenue | 5,108 | 5,246 | +2.7% |
+| Analog Devices 2017 | Cost of sales | 2,046 | 2,078 | +1.6% |
+| Garmin 2017 | Cost of sales | 1,304 | 1,324 | +1.5% |
+| Garmin 2016 | Cost of sales | 1,339 | 1,357 | +1.4% |
+| Goodyear 2024 | Inventory | 3,597 | 3,554 | -1.2% |
+| Garmin 2017 | Revenue | 3,087 | 3,122 | +1.1% |
+
+This check led to two corrections. Cisco's balances for July 2018 were the opening
+balances of the following day and are now excluded (see
+[Excluded values](methodology.md#excluded-values)). For Analog Devices, Garmin and NetApp, the
+pipeline had combined revenue or cost of sales from an older filing with restated figures
+from a newer one; the most recent filing now always comes first.
 
 ## Notes
 

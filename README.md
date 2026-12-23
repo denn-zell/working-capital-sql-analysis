@@ -22,7 +22,7 @@ Industry medians for fiscal year 2025, in days:
   to pay their suppliers. Semiconductor and apparel companies tie up their cash for
   more than three months, mostly in inventory.
 - **After the chip shortage, inventories overshot.** The median inventory days rose
-  from 95.8 (2018) to a peak of 137.4 (2024) in Semiconductors and from 30.8 to 67.5 in
+  from 95.8 (2018) to a peak of 137.4 (2024) in Semiconductors and from 33.7 to 67.5 in
   Tech Hardware, a pattern that fits the bullwhip effect: shortages lead to over-ordering,
   which shows up later as excess stock. In both industries, inventory is the main driver
   of the higher CCC since 2018. Apparel & Footwear also added inventory (median DIO peak
@@ -47,12 +47,12 @@ CCC medians over time, in days:
 |---|---|---|---|---|
 | Retail | 11.1 | 4.0 | 3.5 | 3.2 |
 | Automotive | 38.5 | 33.1 | 27.9 | 37.8 |
-| Tech Hardware | 49.1 | 37.9 | 23.5 | 58.8 |
+| Tech Hardware | 49.1 | 41.3 | 23.5 | 58.8 |
 | Apparel & Footwear | 92.1 | 96.1 | 101.3 | 101.3 |
 | Semiconductors | 71.2 | 92.6 | 78.3 | 104.0 |
 
 The cash figures show how much capital is tied up compared with a benchmark; they are
-not a forecast. Industry peers can have different business models, and 8 of 275
+not a forecast. Industry peers can have different business models, and 6 of 275
 company-years are affected by later restatements (see
 [limitations](docs/methodology.md#known-limitations)).
 
@@ -97,7 +97,7 @@ of the repository; [data/README.md](data/README.md) explains how to download it.
 flowchart LR
     A["SEC data sets<br/>2015q1 to 2026q3"] --> B["raw"]
     B --> C["staging"]
-    S["seeds<br/>companies, tag mapping"] --> C
+    S["seeds<br/>companies, tag mapping,<br/>excluded values"] --> C
     S --> D
     C --> D["intermediate"]
     D --> E["marts"]
@@ -109,7 +109,7 @@ flowchart LR
 | Layer | What happens | Files |
 |---|---|---|
 | raw | Load the SEC files unchanged, all columns as text | [sql/01_raw](sql/01_raw) |
-| seeds | Company list and tag mapping, maintained as CSV | [seeds](seeds) |
+| seeds | Company list, tag mapping and excluded values, maintained as CSV | [seeds](seeds) |
 | staging | Keep the annual reports of the selected companies, cast types | [sql/02_staging](sql/02_staging) |
 | intermediate | Map tags to line items, remove duplicates, assign fiscal years, pivot, find restated values | [sql/03_intermediate](sql/03_intermediate) |
 | marts | Average balances and KPIs per company and fiscal year | [sql/04_marts](sql/04_marts) |
@@ -120,9 +120,9 @@ flowchart LR
 ## SQL highlights
 
 - **Deduplication and tag priority:** every 10-K repeats prior-year figures, and
-  companies use different tags for the same line item. Two `ROW_NUMBER()` window
-  functions keep the most recent value per tag and then the preferred tag per line
-  item. [01_int_line_items.sql](sql/03_intermediate/01_int_line_items.sql)
+  companies use different tags for the same line item. A `ROW_NUMBER()` window
+  function keeps one value per company, line item and date: from the most recent
+  filing first, then from the preferred tag. [01_int_line_items.sql](sql/03_intermediate/01_int_line_items.sql)
 - **Pivot and fiscal year assignment:** values in long format become one row per
   company and year with conditional aggregation (`MAX(CASE WHEN ...)`); fiscal years
   ending in January to May are assigned to the previous calendar year.
@@ -136,7 +136,7 @@ flowchart LR
 - **Driver analysis:** the change in CCC since 2018 is split into inventory,
   receivables and payables effects, with the main driver identified per year.
   [03_ccc_drivers.sql](sql/05_analysis/03_ccc_drivers.sql)
-- **Data tests:** ten checks, combined with `UNION ALL`, that stop the pipeline with
+- **Data tests:** eleven checks, combined with `UNION ALL`, that stop the pipeline with
   `error()` before any result is exported.
   [01_data_tests.sql](sql/06_tests/01_data_tests.sql)
 
@@ -148,6 +148,10 @@ flowchart LR
   special cases, the five line items were compared with the 10-K. 48 of 50 values match
   exactly; the other two differ by less than 0.02% because of rounding in a later
   filing. [docs/validation.md](docs/validation.md)
+- **Reconciliation of all values:** a query compares every value used in the KPIs with
+  the company's own 10-K for that year. Of 1,375 values, 1,313 are identical, 25 differ
+  only by rounding and 37 were changed by the company in a later filing.
+  [02_filing_reconciliation.sql](sql/06_tests/02_filing_reconciliation.sql)
 - **Restated values are flagged:** values that a company later restated by more than
   5% are listed in [output/restated_values.csv](output/restated_values.csv), and the
   affected company-years are marked in the results.
@@ -191,7 +195,7 @@ and, if they use tags that are not mapped yet, to
 ├── docs/          methodology, data dictionary, validation
 ├── output/        results as CSV
 ├── scripts/       download script
-├── seeds/         company list and tag mapping
+├── seeds/         company list, tag mapping and excluded values
 └── sql/           pipeline, one folder per layer, and run_pipeline.sql
 ```
 

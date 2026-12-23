@@ -24,5 +24,6 @@
 .read sql/05_analysis/04_cash_release_scenario.sql
 
 .read sql/06_tests/01_data_tests.sql
+.read sql/06_tests/02_filing_reconciliation.sql
 
 .read sql/07_export/01_export_outputs.sql

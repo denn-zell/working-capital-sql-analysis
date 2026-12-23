@@ -13,6 +13,17 @@ SELECT 'seeds: each tag maps to only one line item', COUNT(*)
 FROM (SELECT tag FROM seeds.tag_mapping GROUP BY tag HAVING COUNT(DISTINCT line_item) > 1)
 
 UNION ALL
+SELECT 'seeds: every excluded value exists in the raw data', COUNT(*)
+FROM seeds.excluded_values AS e
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM raw.num AS n
+    WHERE n.adsh = e.adsh
+      AND n.tag = e.tag
+      AND n.ddate = strftime(e.value_date, '%Y%m%d')
+)
+
+UNION ALL
 SELECT 'staging: one 10-K per company and period', COUNT(*)
 FROM (
     SELECT cik, period_end FROM staging.filings

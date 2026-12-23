@@ -1,5 +1,4 @@
 ticker,company_name,line_item,tag,value_date,min_reported,max_reported,max_difference
 AAPL,Apple,payables,AccountsPayableCurrent,2017-09-30,44242000000.0000,49049000000.0000,0.1087
 AMZN,Amazon,receivables,AccountsReceivableNetCurrent,2015-12-31,5654000000.0000,6423000000.0000,0.136
-CSCO,Cisco,inventory,InventoryNet,2018-07-31,1544000000.0000,1846000000.0000,0.1956
 TXN,Texas Instruments,payables,AccountsPayableCurrent,2021-12-31,571000000.0000,653000000.0000,0.1436

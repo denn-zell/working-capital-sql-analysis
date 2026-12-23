@@ -2,8 +2,8 @@ ticker,company_name,industry,fiscal_year,ccc,companies_in_industry,industry_medi
 AAPL,Apple,Tech Hardware,2015,-53.0,5,49.1,-102.1,1,49.3,1
 AAPL,Apple,Tech Hardware,2016,-67.3,5,48.3,-115.6,1,48.3,1
 AAPL,Apple,Tech Hardware,2017,-69.7,5,45.8,-115.5,1,45.8,1
-AAPL,Apple,Tech Hardware,2018,-73.6,5,37.9,-111.5,1,51.5,1
-AAPL,Apple,Tech Hardware,2019,-73.8,5,28.6,-102.4,1,47.2,1
+AAPL,Apple,Tech Hardware,2018,-73.6,5,41.3,-114.9,1,51.5,1
+AAPL,Apple,Tech Hardware,2019,-73.8,5,31.9,-105.7,1,47.2,1
 AAPL,Apple,Tech Hardware,2020,-60.5,5,23.9,-84.4,1,57.7,1
 AAPL,Apple,Tech Hardware,2021,-52.9,5,23.5,-76.4,1,51.8,1
 AAPL,Apple,Tech Hardware,2022,-62.4,5,39.0,-101.4,1,67.7,1
@@ -12,8 +12,8 @@ AAPL,Apple,Tech Hardware,2024,-73.0,5,65.6,-138.6,1,58.7,1
 AAPL,Apple,Tech Hardware,2025,-71.8,5,58.8,-130.6,1,58.8,1
 ADI,Analog Devices,Semiconductors,2015,118.3,5,71.2,47.1,4,49.3,21
 ADI,Analog Devices,Semiconductors,2016,118.1,5,77.8,40.3,4,48.3,20
-ADI,Analog Devices,Semiconductors,2017,87.3,5,85.0,2.3,4,45.8,18
-ADI,Analog Devices,Semiconductors,2018,98.3,5,92.6,5.7,4,51.5,20
+ADI,Analog Devices,Semiconductors,2017,86.2,5,85.0,1.2,4,45.8,17
+ADI,Analog Devices,Semiconductors,2018,98.1,5,92.6,5.5,4,51.5,20
 ADI,Analog Devices,Semiconductors,2019,104.4,5,104.4,0.0,3,47.2,19
 ADI,Analog Devices,Semiconductors,2020,117.8,5,73.6,44.2,4,57.7,20
 ADI,Analog Devices,Semiconductors,2021,129.1,5,78.3,50.8,5,51.8,22
@@ -46,8 +46,8 @@ AMZN,Amazon,Retail,2025,-42.2,5,3.2,-45.4,1,58.8,2
 ANET,Arista Networks,Tech Hardware,2015,110.7,5,49.1,61.6,4,49.3,20
 ANET,Arista Networks,Tech Hardware,2016,156.5,5,48.3,108.2,5,48.3,25
 ANET,Arista Networks,Tech Hardware,2017,183.8,5,45.8,138.0,5,45.8,25
-ANET,Arista Networks,Tech Hardware,2018,148.8,5,37.9,110.9,4,51.5,24
-ANET,Arista Networks,Tech Hardware,2019,122.7,5,28.6,94.1,4,47.2,22
+ANET,Arista Networks,Tech Hardware,2018,148.8,5,41.3,107.5,4,51.5,24
+ANET,Arista Networks,Tech Hardware,2019,122.7,5,31.9,90.8,4,47.2,22
 ANET,Arista Networks,Tech Hardware,2020,170.1,5,23.9,146.2,4,57.7,24
 ANET,Arista Networks,Tech Hardware,2021,191.7,5,23.5,168.2,5,51.8,25
 ANET,Arista Networks,Tech Hardware,2022,221.0,5,39.0,182.0,4,67.7,24
@@ -79,8 +79,8 @@ COST,Costco,Retail,2025,2.1,5,3.2,-1.1,2,58.8,3
 CSCO,Cisco,Tech Hardware,2015,49.1,5,49.1,0.0,3,49.3,12
 CSCO,Cisco,Tech Hardware,2016,48.3,5,48.3,0.0,3,48.3,13
 CSCO,Cisco,Tech Hardware,2017,45.8,5,45.8,0.0,3,45.8,13
-CSCO,Cisco,Tech Hardware,2018,37.9,5,37.9,0.0,3,51.5,11
-CSCO,Cisco,Tech Hardware,2019,28.6,5,28.6,0.0,3,47.2,9
+CSCO,Cisco,Tech Hardware,2018,41.3,5,41.3,0.0,3,51.5,11
+CSCO,Cisco,Tech Hardware,2019,31.9,5,31.9,0.0,3,47.2,9
 CSCO,Cisco,Tech Hardware,2020,23.9,5,23.9,0.0,3,57.7,8
 CSCO,Cisco,Tech Hardware,2021,23.5,5,23.5,0.0,3,51.8,8
 CSCO,Cisco,Tech Hardware,2022,39.0,5,39.0,0.0,3,67.7,10
@@ -110,10 +110,10 @@ GNTX,Gentex,Automotive,2023,103.4,5,39.1,64.3,5,60.0,16
 GNTX,Gentex,Automotive,2024,106.2,5,36.4,69.8,5,58.7,18
 GNTX,Gentex,Automotive,2025,106.4,5,37.8,68.6,5,58.8,20
 GRMN,Garmin,Tech Hardware,2015,155.7,5,49.1,106.6,5,49.3,25
-GRMN,Garmin,Tech Hardware,2016,149.3,5,48.3,101.0,4,48.3,24
+GRMN,Garmin,Tech Hardware,2016,148.7,5,48.3,100.4,4,48.3,24
 GRMN,Garmin,Tech Hardware,2017,156.4,5,45.8,110.6,4,45.8,24
-GRMN,Garmin,Tech Hardware,2018,157.3,5,37.9,119.4,5,51.5,25
-GRMN,Garmin,Tech Hardware,2019,166.1,5,28.6,137.5,5,47.2,25
+GRMN,Garmin,Tech Hardware,2018,157.3,5,41.3,116.0,5,51.5,25
+GRMN,Garmin,Tech Hardware,2019,166.1,5,31.9,134.2,5,47.2,25
 GRMN,Garmin,Tech Hardware,2020,176.5,5,23.9,152.6,5,57.7,25
 GRMN,Garmin,Tech Hardware,2021,180.7,5,23.5,157.2,4,51.8,24
 GRMN,Garmin,Tech Hardware,2022,248.3,5,39.0,209.3,5,67.7,25
@@ -166,7 +166,7 @@ LEA,Lear,Automotive,2024,28.9,5,36.4,-7.5,2,58.7,8
 LEA,Lear,Automotive,2025,30.5,5,37.8,-7.3,2,58.8,8
 LULU,Lululemon,Apparel & Footwear,2015,83.5,5,92.1,-8.6,1,49.3,17
 LULU,Lululemon,Apparel & Footwear,2016,89.0,5,109.4,-20.4,1,48.3,17
-LULU,Lululemon,Apparel & Footwear,2017,86.4,5,105.7,-19.3,1,45.8,17
+LULU,Lululemon,Apparel & Footwear,2017,86.4,5,105.7,-19.3,1,45.8,18
 LULU,Lululemon,Apparel & Footwear,2018,79.2,5,96.1,-16.9,1,51.5,14
 LULU,Lululemon,Apparel & Footwear,2019,81.2,5,100.5,-19.3,1,47.2,14
 LULU,Lululemon,Apparel & Footwear,2020,90.3,5,97.4,-7.1,2,57.7,17
@@ -187,10 +187,10 @@ NKE,Nike,Apparel & Footwear,2023,96.2,5,107.3,-11.1,2,60.0,15
 NKE,Nike,Apparel & Footwear,2024,95.8,5,95.8,0.0,3,58.7,17
 NKE,Nike,Apparel & Footwear,2025,96.4,5,101.3,-4.9,2,58.8,15
 NTAP,NetApp,Tech Hardware,2015,27.7,5,49.1,-21.4,2,49.3,8
-NTAP,NetApp,Tech Hardware,2016,22.2,5,48.3,-26.1,2,48.3,6
-NTAP,NetApp,Tech Hardware,2017,-0.5,5,45.8,-46.3,2,45.8,3
-NTAP,NetApp,Tech Hardware,2018,-7.3,5,37.9,-45.2,2,51.5,3
-NTAP,NetApp,Tech Hardware,2019,3.2,5,28.6,-25.4,2,47.2,4
+NTAP,NetApp,Tech Hardware,2016,22.1,5,48.3,-26.2,2,48.3,6
+NTAP,NetApp,Tech Hardware,2017,-0.6,5,45.8,-46.4,2,45.8,3
+NTAP,NetApp,Tech Hardware,2018,-7.3,5,41.3,-48.6,2,51.5,3
+NTAP,NetApp,Tech Hardware,2019,3.2,5,31.9,-28.7,2,47.2,4
 NTAP,NetApp,Tech Hardware,2020,5.4,5,23.9,-18.5,2,57.7,6
 NTAP,NetApp,Tech Hardware,2021,1.2,5,23.5,-22.3,2,51.8,5
 NTAP,NetApp,Tech Hardware,2022,10.4,5,39.0,-28.6,2,67.7,6

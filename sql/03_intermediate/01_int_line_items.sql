@@ -2,8 +2,10 @@
 -- 1. Keep only the tags listed in seeds.tag_mapping.
 -- 2. Every 10-K repeats prior-year figures, so the same value can appear in
 --    several filings. The most recently accepted filing wins.
--- 3. If a company reports several mapped tags for one line item, the tag with
+-- 3. If this filing reports several mapped tags for one line item, the tag with
 --    the lowest priority number wins.
+-- The filing comes before the tag: companies that restated prior years for ASC 606
+-- often changed the revenue tag too, and the old tag still holds the old amount.
 
 CREATE SCHEMA IF NOT EXISTS intermediate;
 
@@ -25,15 +27,6 @@ WITH mapped_values AS (
     JOIN seeds.tag_mapping AS m
         ON v.tag = m.tag
        AND v.duration_quarters = m.duration_quarters
-),
-
-latest_per_tag AS (
-    SELECT *
-    FROM mapped_values
-    QUALIFY ROW_NUMBER() OVER (
-        PARTITION BY cik, tag, value_date
-        ORDER BY accepted_at DESC
-    ) = 1
 )
 
 SELECT
@@ -44,8 +37,8 @@ SELECT
     value,
     tag AS source_tag,
     adsh AS source_adsh
-FROM latest_per_tag
+FROM mapped_values
 QUALIFY ROW_NUMBER() OVER (
     PARTITION BY cik, line_item, value_date
-    ORDER BY priority
+    ORDER BY accepted_at DESC, priority
 ) = 1;

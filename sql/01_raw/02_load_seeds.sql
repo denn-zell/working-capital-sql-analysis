@@ -1,6 +1,7 @@
 -- Seeds: small reference tables maintained by hand in seeds/.
 -- companies.csv controls which companies the pipeline analyzes,
--- tag_mapping.csv maps XBRL tags to the line items used in the KPIs.
+-- tag_mapping.csv maps XBRL tags to the line items used in the KPIs,
+-- excluded_values.csv lists single values in the SEC data that are known to be wrong.
 
 CREATE SCHEMA IF NOT EXISTS seeds;
 
@@ -27,5 +28,19 @@ FROM read_csv(
         'tag': 'VARCHAR',
         'duration_quarters': 'INTEGER',
         'priority': 'INTEGER'
+    }
+);
+
+CREATE OR REPLACE TABLE seeds.excluded_values AS
+SELECT *
+FROM read_csv(
+    'seeds/excluded_values.csv',
+    header = true,
+    columns = {
+        'adsh': 'VARCHAR',
+        'ticker': 'VARCHAR',
+        'tag': 'VARCHAR',
+        'value_date': 'DATE',
+        'reason': 'VARCHAR'
     }
 );

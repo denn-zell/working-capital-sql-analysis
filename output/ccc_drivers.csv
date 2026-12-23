@@ -10,17 +10,17 @@ AAPL,Apple,Tech Hardware,2022,-0.4,-3.0,14.5,11.1,payables
 AAPL,Apple,Tech Hardware,2023,-0.2,-0.7,3.6,2.7,payables
 AAPL,Apple,Tech Hardware,2024,2.0,1.2,-2.6,0.6,payables
 AAPL,Apple,Tech Hardware,2025,0.9,3.9,-3.1,1.7,receivables
-ADI,Analog Devices,Semiconductors,2015,15.9,6.8,-2.6,20.1,inventory
-ADI,Analog Devices,Semiconductors,2016,15.4,11.3,-6.8,19.9,inventory
-ADI,Analog Devices,Semiconductors,2017,-23.8,2.6,10.2,-11.0,inventory
+ADI,Analog Devices,Semiconductors,2015,15.9,6.9,-2.6,20.2,inventory
+ADI,Analog Devices,Semiconductors,2016,15.4,11.4,-6.8,20.0,inventory
+ADI,Analog Devices,Semiconductors,2017,-23.8,1.6,10.2,-12.0,inventory
 ADI,Analog Devices,Semiconductors,2018,0.0,0.0,0.0,0.0,
-ADI,Analog Devices,Semiconductors,2019,5.2,-0.3,1.1,6.0,inventory
-ADI,Analog Devices,Semiconductors,2020,11.0,5.6,2.8,19.4,inventory
-ADI,Analog Devices,Semiconductors,2021,13.0,15.7,2.2,30.9,receivables
-ADI,Analog Devices,Semiconductors,2022,0.7,10.4,4.2,15.3,receivables
-ADI,Analog Devices,Semiconductors,2023,20.2,9.4,1.7,31.3,inventory
-ADI,Analog Devices,Semiconductors,2024,34.2,15.2,1.8,51.2,inventory
-ADI,Analog Devices,Semiconductors,2025,28.2,6.8,1.7,36.7,inventory
+ADI,Analog Devices,Semiconductors,2019,5.2,-0.2,1.1,6.1,inventory
+ADI,Analog Devices,Semiconductors,2020,11.0,5.7,2.8,19.5,inventory
+ADI,Analog Devices,Semiconductors,2021,13.0,15.8,2.2,31.0,receivables
+ADI,Analog Devices,Semiconductors,2022,0.7,10.5,4.2,15.4,receivables
+ADI,Analog Devices,Semiconductors,2023,20.2,9.5,1.7,31.4,inventory
+ADI,Analog Devices,Semiconductors,2024,34.2,15.3,1.8,51.3,inventory
+ADI,Analog Devices,Semiconductors,2025,28.2,6.9,1.7,36.8,inventory
 ALSN,Allison Transmission,Automotive,2015,3.6,3.4,-1.8,5.2,inventory
 ALSN,Allison Transmission,Automotive,2016,4.2,5.3,-1.1,8.4,receivables
 ALSN,Allison Transmission,Automotive,2017,-0.6,0.1,0.1,-0.4,inventory
@@ -76,17 +76,17 @@ COST,Costco,Retail,2022,-1.5,-0.7,-0.3,-2.5,inventory
 COST,Costco,Retail,2023,-1.2,-0.6,0.6,-1.2,inventory
 COST,Costco,Retail,2024,-1.9,-0.4,0.6,-1.7,inventory
 COST,Costco,Retail,2025,-2.9,-0.1,1.1,-1.9,inventory
-CSCO,Cisco,Tech Hardware,2015,-0.7,-0.2,12.1,11.2,payables
-CSCO,Cisco,Tech Hardware,2016,-2.4,2.3,10.5,10.4,payables
-CSCO,Cisco,Tech Hardware,2017,-1.7,2.6,7.0,7.9,payables
+CSCO,Cisco,Tech Hardware,2015,-3.6,-0.6,12.1,7.9,payables
+CSCO,Cisco,Tech Hardware,2016,-5.3,1.9,10.5,7.1,payables
+CSCO,Cisco,Tech Hardware,2017,-4.6,2.2,7.0,4.6,payables
 CSCO,Cisco,Tech Hardware,2018,0.0,0.0,0.0,0.0,
-CSCO,Cisco,Tech Hardware,2019,-3.0,-0.7,-5.5,-9.2,payables
-CSCO,Cisco,Tech Hardware,2020,-3.2,1.4,-12.2,-14.0,payables
-CSCO,Cisco,Tech Hardware,2021,-1.9,2.0,-14.5,-14.4,payables
-CSCO,Cisco,Tech Hardware,2022,8.2,4.7,-11.8,1.1,payables
-CSCO,Cisco,Tech Hardware,2023,22.6,0.7,-7.4,15.9,inventory
-CSCO,Cisco,Tech Hardware,2024,36.7,3.3,-12.3,27.7,inventory
-CSCO,Cisco,Tech Hardware,2025,29.3,3.9,-12.3,20.9,inventory
+CSCO,Cisco,Tech Hardware,2019,-3.1,-0.8,-5.5,-9.4,payables
+CSCO,Cisco,Tech Hardware,2020,-6.1,1.0,-12.2,-17.3,payables
+CSCO,Cisco,Tech Hardware,2021,-4.8,1.6,-14.5,-17.7,payables
+CSCO,Cisco,Tech Hardware,2022,5.3,4.3,-11.8,-2.2,payables
+CSCO,Cisco,Tech Hardware,2023,19.7,0.3,-7.4,12.6,inventory
+CSCO,Cisco,Tech Hardware,2024,33.8,2.9,-12.3,24.4,inventory
+CSCO,Cisco,Tech Hardware,2025,26.4,3.5,-12.3,17.6,inventory
 DECK,Deckers,Apparel & Footwear,2015,-12.1,0.4,7.7,-4.0,inventory
 DECK,Deckers,Apparel & Footwear,2016,6.7,3.4,3.2,13.3,inventory
 DECK,Deckers,Apparel & Footwear,2017,4.7,-0.1,5.1,9.7,payables
@@ -110,7 +110,7 @@ GNTX,Gentex,Automotive,2023,25.3,3.3,-10.7,17.9,inventory
 GNTX,Gentex,Automotive,2024,28.8,4.5,-12.5,20.8,inventory
 GNTX,Gentex,Automotive,2025,33.8,3.6,-16.5,20.9,inventory
 GRMN,Garmin,Tech Hardware,2015,-12.8,8.0,3.3,-1.5,inventory
-GRMN,Garmin,Tech Hardware,2016,-11.5,0.7,2.8,-8.0,inventory
+GRMN,Garmin,Tech Hardware,2016,-11.5,0.1,2.8,-8.6,inventory
 GRMN,Garmin,Tech Hardware,2017,-5.8,2.1,2.8,-0.9,inventory
 GRMN,Garmin,Tech Hardware,2018,0.0,0.0,0.0,0.0,
 GRMN,Garmin,Tech Hardware,2019,13.5,-1.3,-3.4,8.8,inventory
@@ -187,7 +187,7 @@ NKE,Nike,Apparel & Footwear,2023,10.6,-5.9,4.6,9.3,inventory
 NKE,Nike,Apparel & Footwear,2024,11.5,-0.3,-2.4,8.8,inventory
 NKE,Nike,Apparel & Footwear,2025,11.5,5.6,-7.6,9.5,inventory
 NTAP,NetApp,Tech Hardware,2015,-0.5,-14.8,50.2,34.9,payables
-NTAP,NetApp,Tech Hardware,2016,1.4,-15.9,43.9,29.4,payables
+NTAP,NetApp,Tech Hardware,2016,1.4,-15.9,43.8,29.3,payables
 NTAP,NetApp,Tech Hardware,2017,2.5,-12.4,16.5,6.6,payables
 NTAP,NetApp,Tech Hardware,2018,0.0,0.0,0.0,0.0,
 NTAP,NetApp,Tech Hardware,2019,7.2,6.6,-3.3,10.5,inventory

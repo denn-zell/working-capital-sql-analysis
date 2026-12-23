@@ -34,7 +34,7 @@ included if:
   fiscal year end within it (no transition reports),
 - its inventory, receivables and payables figures were not restated by more than 5%
   across several years, which usually indicates a spin-off or divestiture, and not by
-  an extreme amount in a single year. Smaller one-time restatements (at most 20% among
+  an extreme amount in a single year. Smaller one-time restatements (at most 15% among
   the included companies) are flagged instead (see [Restated values](#restated-values)),
 - it reports inventory, receivables, payables, revenue and cost of sales as separate
   positions. Receivables may include other receivables (as at Walmart and Qualcomm),
@@ -89,8 +89,24 @@ two filings. These can differ, either because of restatements or because of a ch
 in rounding (Tesla reported inventory at 2018-12-31 as 3,113,446,000 in its 2018 10-K
 and as 3,113,000,000 in its 2019 10-K).
 
-Rule: for each company, XBRL tag and date, the value from the most recently accepted
-filing is used.
+Rule: for each company, line item and date, the value from the most recently accepted
+filing is used. If this filing reports several mapped tags for the line item, the tag
+priority decides (see [Line items](#line-items)). The filing comes before the tag because
+some companies changed their revenue tag when they restated prior years for ASC 606:
+Analog Devices reported revenue of 5,108 million for fiscal 2017 in its 2017 and 2018
+10-Ks (`SalesRevenueNet`, then `Revenues`) and 5,246 million in its 2019 10-K
+(`RevenueFromContractWithCustomerExcludingAssessedTax`).
+
+## Excluded values
+
+Single values in the SEC data that are known to be wrong are listed with a reason in
+`seeds/excluded_values.csv` and dropped in the staging layer. Currently this affects two
+values: Cisco adopted ASC 606 on July 29, 2018, one day after its fiscal year end. Its
+2019 10-K reports both the year-end balances (inventory 1,846 million, receivables 5,554
+million) and the adjusted opening balances of the next day (1,544 and 5,450 million).
+Because the SEC rounds both dates to July 31, only the opening balances are left in the
+data set for this filing. They are excluded, so the pipeline uses the year-end balances
+from Cisco's 2018 10-K.
 
 ## Restated values
 
@@ -98,7 +114,7 @@ If a value used by the pipeline was reported with differences of more than 5% in
 different filings, it is listed in `output/restated_values.csv`, and the affected
 company-years are marked with `restated_inputs` in `output/working_capital_kpis.csv`.
 A company-year is affected if one of its closing figures or opening balances was
-restated. The KPIs still use the most recent figure. In the current data, 8 of 275
+restated. The KPIs still use the most recent figure. In the current data, 6 of 275
 company-years are marked.
 
 ## Line items
@@ -114,7 +130,7 @@ company-years are marked.
 Companies use different XBRL tags for the same line item, and the revenue tags changed
 with the new revenue standard (ASC 606) in 2018. `seeds/tag_mapping.csv` maps each tag
 to a line item and gives it a priority. If a company reports several mapped tags for
-the same line item and date, the tag with the lowest priority number is used, e.g.
+the same line item and date in one filing, the tag with the lowest priority number is used, e.g.
 `Revenues` before `RevenueFromContractWithCustomerExcludingAssessedTax`. Tags that only
 cover part of a line item for some companies get a low priority; Tesla, for example,
 reported automotive revenue under `SalesRevenueGoodsNet`, which is only used when a
@@ -149,7 +165,8 @@ If the previous fiscal year is missing, no average and no KPIs are calculated.
 
 - `sql/06_tests/` contains data tests that run at the end of the pipeline and stop it
   if a rule is broken, e.g. duplicate values or missing fiscal years.
-- `docs/validation.md` compares the pipeline output with the original 10-K filings.
+- `docs/validation.md` compares the pipeline output with the original 10-K filings and
+  contains the results of the reconciliation of all values.
 
 ## Known limitations
 
