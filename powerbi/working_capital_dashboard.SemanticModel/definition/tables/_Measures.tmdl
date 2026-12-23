@@ -528,11 +528,11 @@ table _Measures
 						3, "year end",
 						4, "FY " & SELECTEDVALUE(dim_fiscal_year[fiscal_year]) & " = " & FORMAT(EDATE(PeriodEnd, -12) + 1, "MMM yyyy", "en-US")
 							& " – " & FORMAT(PeriodEnd, "MMM yyyy", "en-US"),
-						5, IF(HasRestatement, "an input was later restated by more than 5%", "no input changed by more than 5%")
+						5, IF(HasRestatement, "an input changed by over 5%", "no input changed by over 5%")
 					)
 				)
 		displayFolder: Visual helpers
-		lineageTag: 34888fa8-1877-400e-8178-6df36e7ef6dd
+		lineageTag: a55eef9b-ee6d-4aec-928c-ce6a8dd66100
 
 	/// Note next to the industry table title, for example median, FY 2025
 	measure 'Industry Table Note' = "median, FY " & SELECTEDVALUE(dim_fiscal_year[fiscal_year])
@@ -627,6 +627,62 @@ table _Measures
 				)
 		displayFolder: Visual helpers
 		lineageTag: a47c158b-e6cb-4843-b4e8-7efa03f9d449
+		dataCategory: ImageUrl
+
+	/// Selected fiscal year, for example FY 2025
+	measure 'Fiscal Year Label' = "FY " & SELECTEDVALUE(dim_fiscal_year[fiscal_year])
+		displayFolder: Labels
+		lineageTag: 4045c749-c075-44ac-88cb-57e0fa2a44cd
+
+	/// Subtitle of the company page
+	measure 'Company Subtitle' = "Selected company compared with the median of its industry, " & [Fiscal Year Label] & "."
+		displayFolder: Labels
+		lineageTag: 6eea760f-943d-4705-aefd-2a6dcaf9b545
+
+	/// Note next to the driver table title
+	measure 'Driver Note' = "CCC 2018 → " & SELECTEDVALUE(dim_fiscal_year[fiscal_year]) & ", days"
+		displayFolder: Labels
+		lineageTag: 31f17103-c361-4286-985c-9ab8b1a2dddd
+
+	/// SVG bar for the bridge from the 2018 CCC to the CCC of the selected year
+	measure 'Driver Bar' =
+			VAR StepNumber = SELECTEDVALUE(driver_step[step_id])
+			VAR CurrentCCC = [Median CCC]
+			VAR BaselineCCC = CurrentCCC - [CCC vs 2018]
+			VAR AfterInventory = BaselineCCC + SUM(fact_ccc_drivers[inventory_effect])
+			VAR AfterReceivables = AfterInventory + SUM(fact_ccc_drivers[receivables_effect])
+			VAR AfterPayables = AfterReceivables + SUM(fact_ccc_drivers[payables_effect])
+			VAR BarFrom = SWITCH(StepNumber, 1, BaselineCCC, 2, AfterInventory, 3, AfterReceivables, 0)
+			VAR BarTo = SWITCH(StepNumber, 0, BaselineCCC, 1, AfterInventory, 2, AfterReceivables, 3, AfterPayables, CurrentCCC)
+			VAR DayChange = BarTo - BarFrom
+			// the scale includes zero, because some companies have a negative CCC
+			VAR LowestLevel = MIN(MIN(MIN(BaselineCCC, AfterInventory), MIN(AfterReceivables, CurrentCCC)), 0)
+			VAR HighestLevel = MAX(MAX(MAX(BaselineCCC, AfterInventory), MAX(AfterReceivables, CurrentCCC)), 0)
+			VAR PixelsPerDay = DIVIDE(306, HighestLevel - LowestLevel)
+			VAR BarStart = (MIN(BarFrom, BarTo) - LowestLevel) * PixelsPerDay
+			VAR BarWidth = MAX(ABS(DayChange) * PixelsPerDay, 3)
+			VAR ChangeColor = IF(DayChange > 0, "%23F87171", IF(DayChange < 0, "%234ADE80", "%2394A3B8"))
+			VAR BarColor = SWITCH(StepNumber, 0, "%2364748B", 4, "%2322D3EE", ChangeColor)
+			VAR TextColor = IF(StepNumber = 0, "%23F1F5F9", BarColor)
+			VAR BarLabel =
+				IF(
+					StepNumber >= 1 && StepNumber <= 3,
+					FORMAT(DayChange, "+0.0;-0.0;0.0", "en-US"),
+					FORMAT(BarTo, "0.0", "en-US")
+				)
+			RETURN
+				IF(
+					NOT ISBLANK(CurrentCCC),
+					"data:image/svg+xml;utf8,<svg id='c" & FORMAT(9 - StepNumber, "0", "en-US")
+						& "' xmlns='http://www.w3.org/2000/svg' width='374' height='24' viewBox='0 0 374 24'>"
+						& "<rect x='" & FORMAT(BarStart, "0.0", "en-US") & "' y='3' width='" & FORMAT(BarWidth, "0.0", "en-US")
+						& "' height='20' rx='4' fill='" & BarColor & "'/>"
+						& "<text x='" & FORMAT(BarStart + BarWidth + 8, "0.0", "en-US")
+						& "' y='19.4' fill='" & TextColor & "' font-family='Segoe UI' font-size='18' font-weight='600'>"
+						& BarLabel & "</text></svg>"
+				)
+		displayFolder: Visual helpers
+		lineageTag: 54b80fb9-7459-406d-834e-ac279a0715aa
 		dataCategory: ImageUrl
 
 	partition _Measures = m

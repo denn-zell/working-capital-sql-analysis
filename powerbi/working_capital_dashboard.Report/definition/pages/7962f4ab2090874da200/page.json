@@ -4,5 +4,27 @@
   "displayName": "Company",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "a89a37d537d45d219ebd",
+      "target": "d9a8c28f102a5c805806",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a89a37d537d45d219ebd",
+      "target": "ba3bc35a1f7733c22095",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a89a37d537d45d219ebd",
+      "target": "10c5936bda75dcc1f5d5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a89a37d537d45d219ebd",
+      "target": "c0b773b356a6d1cb0e07",
+      "type": "NoFilter"
+    }
+  ]
 }

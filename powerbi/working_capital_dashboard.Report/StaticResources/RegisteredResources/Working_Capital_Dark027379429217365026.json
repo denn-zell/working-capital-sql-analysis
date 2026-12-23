@@ -1083,5 +1083,6 @@
         ]
       }
     }
-  }
+  },
+  "foregroundSelected": "#22D3EE"
 }

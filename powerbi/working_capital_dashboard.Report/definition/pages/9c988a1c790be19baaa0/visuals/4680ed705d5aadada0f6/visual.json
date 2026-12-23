@@ -3,11 +3,11 @@
   "name": "4680ed705d5aadada0f6",
   "position": {
     "x": 26,
-    "y": 510,
-    "z": 27000,
+    "y": 534,
+    "z": 28000,
     "height": 28,
     "width": 270,
-    "tabOrder": 27000
+    "tabOrder": 28000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Industry",
+                    "value": "Industry (none selected = all)",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "12pt",

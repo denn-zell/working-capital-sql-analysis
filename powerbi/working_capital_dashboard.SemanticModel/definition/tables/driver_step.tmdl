@@ -18,5 +18,5 @@ table driver_step
 
 	partition driver_step = calculated
 		mode: import
-		source = DATATABLE("step_id", INTEGER, "driver", STRING, {{1, "Inventory"}, {2, "Receivables"}, {3, "Payables"}})
+		source = DATATABLE("step_id", INTEGER, "driver", STRING, {{0, "Baseline 2018"}, {1, "Inventory"}, {2, "Receivables"}, {3, "Payables"}, {4, "Selected year"}})
 
