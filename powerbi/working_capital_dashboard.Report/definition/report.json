@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Working_Capital_Dark6735086759572781.json",
+      "name": "Working_Capital_Dark027379429217365026.json",
       "reportVersionAtImport": {
         "visual": "2.13.0",
         "report": "3.4.0",
@@ -52,8 +52,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Working_Capital_Dark6735086759572781.json",
-          "path": "Working_Capital_Dark6735086759572781.json",
+          "name": "Working_Capital_Dark027379429217365026.json",
+          "path": "Working_Capital_Dark027379429217365026.json",
           "type": "CustomTheme"
         }
       ]

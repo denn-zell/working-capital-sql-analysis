@@ -534,6 +534,101 @@ table _Measures
 		displayFolder: Visual helpers
 		lineageTag: 34888fa8-1877-400e-8178-6df36e7ef6dd
 
+	/// Note next to the industry table title, for example median, FY 2025
+	measure 'Industry Table Note' = "median, FY " & SELECTEDVALUE(dim_fiscal_year[fiscal_year])
+		displayFolder: Labels
+		lineageTag: c4d85741-93e2-43eb-8253-58481530a0cd
+
+	/// Note next to the largest changes chart title
+	measure 'Movers Note' = "CCC 2018 → " & SELECTEDVALUE(dim_fiscal_year[fiscal_year]) & ", days · green = improved"
+		displayFolder: Labels
+		lineageTag: 6cc3d62e-c495-4a67-a537-5c31cbd141b7
+
+	/// Note next to the excess inventory chart title
+	measure 'Excess Cash Note' = "above industry median DIO, FY " & SELECTEDVALUE(dim_fiscal_year[fiscal_year])
+		displayFolder: Labels
+		lineageTag: 9bf834e9-49f0-4cda-8250-7d75eb3506af
+
+	/// Line below the excess inventory value on the overview card
+	measure 'Excess Cash Card Note' = "above industry median DIO"
+		displayFolder: Labels
+		lineageTag: 6bc94733-56e0-4c8d-a816-7ad5c60f99dc
+
+	/// SVG bar with the CCC value right behind it, the longest bar is highlighted
+	measure 'CCC Bar' =
+			VAR CccValue = [Median CCC]
+			VAR CccMax = MAXX(ALLSELECTED(dim_company[industry]), [Median CCC])
+			VAR BarWidth = IF(CccValue > 0 && CccMax > 0, MAX(CccValue / CccMax * 186, 4), 0)
+			VAR BarColor = IF(CccValue = CccMax, "%2322D3EE", "%2364748B")
+			// the id comes first and has a fixed length, so sorting the text sorts by CCC
+			VAR SortKey = FORMAT(CccValue + 1000, "0000.0", "en-US")
+			RETURN
+				IF(
+					NOT ISBLANK(CccValue),
+					"data:image/svg+xml;utf8,<svg id='c" & SortKey
+						& "' xmlns='http://www.w3.org/2000/svg' width='248' height='22' viewBox='0 0 248 22'>"
+						& "<rect x='0' y='5' width='" & FORMAT(BarWidth, "0.0", "en-US")
+						& "' height='17' rx='4' fill='" & BarColor & "'/>"
+						& "<text x='" & FORMAT(BarWidth + 8, "0.0", "en-US")
+						& "' y='19.9' fill='%23F1F5F9' font-family='Segoe UI' font-size='18' font-weight='600'>"
+						& FORMAT(CccValue, "0.0", "en-US") & "</text></svg>"
+				)
+		displayFolder: Visual helpers
+		lineageTag: 52a0b450-0ac3-4a9a-a811-6e95bbce0daa
+		dataCategory: ImageUrl
+
+	/// SVG bar for the largest changes: increases to the right, decreases to the left
+	measure 'Movers Bar' =
+			VAR Change = [CCC vs 2018]
+			VAR Changes = ADDCOLUMNS(ALLSELECTED(dim_company[company_name]), "@change", [CCC vs 2018])
+			VAR LargestUp = MAX(MAXX(Changes, [@change]), 0)
+			VAR LargestDown = ABS(MIN(MINX(Changes, [@change]), 0))
+			// 64 pixels on each side are kept free for the value labels
+			VAR PixelsPerDay = DIVIDE(494 - 2 * 64, LargestUp + LargestDown)
+			VAR ZeroLine = 64 + LargestDown * PixelsPerDay
+			VAR BarWidth = MAX(ABS(Change) * PixelsPerDay, 3)
+			VAR BarStart = IF(Change > 0, ZeroLine, ZeroLine - BarWidth)
+			VAR LabelPosition = IF(Change > 0, ZeroLine + BarWidth + 7, ZeroLine - BarWidth - 7)
+			VAR LabelAnchor = IF(Change > 0, "start", "end")
+			VAR BarColor = SUBSTITUTE([Color Movers], "#", "%23")
+			VAR SortKey = FORMAT(Change + 10000, "00000.00", "en-US")
+			RETURN
+				IF(
+					NOT ISBLANK(Change),
+					"data:image/svg+xml;utf8,<svg id='c" & SortKey
+						& "' xmlns='http://www.w3.org/2000/svg' width='494' height='22' viewBox='0 0 494 22'>"
+						& "<rect x='" & FORMAT(BarStart, "0.0", "en-US") & "' y='4' width='" & FORMAT(BarWidth, "0.0", "en-US")
+						& "' height='16' rx='4' fill='" & BarColor & "'/>"
+						& "<text x='" & FORMAT(LabelPosition, "0.0", "en-US") & "' y='17.7' text-anchor='" & LabelAnchor
+						& "' fill='" & BarColor & "' font-family='Segoe UI' font-size='16' font-weight='600'>"
+						& FORMAT(Change, "+0.0;-0.0;0.0", "en-US") & "</text></svg>"
+				)
+		displayFolder: Visual helpers
+		lineageTag: f7c2359e-828d-4cff-b2d4-2100f9b7ccec
+		dataCategory: ImageUrl
+
+	/// SVG bar for the cash tied up above the industry median, the largest amount is highlighted
+	measure 'Excess Cash Bar' =
+			VAR Cash = [Excess Inventory Cash]
+			VAR LargestCash = MAXX(ALLSELECTED(dim_company[company_name]), [Excess Inventory Cash])
+			VAR BarWidth = MAX(DIVIDE(Cash, LargestCash) * 412, 3)
+			VAR BarColor = SUBSTITUTE([Color Excess Cash Bar], "#", "%23")
+			VAR SortKey = FORMAT(Cash, "00000.0000", "en-US")
+			RETURN
+				IF(
+					Cash > 0,
+					"data:image/svg+xml;utf8,<svg id='c" & SortKey
+						& "' xmlns='http://www.w3.org/2000/svg' width='494' height='22' viewBox='0 0 494 22'>"
+						& "<rect x='0' y='4' width='" & FORMAT(BarWidth, "0.0", "en-US")
+						& "' height='16' rx='4' fill='" & BarColor & "'/>"
+						& "<text x='" & FORMAT(BarWidth + 7, "0.0", "en-US")
+						& "' y='17.7' fill='%23F1F5F9' font-family='Segoe UI' font-size='16' font-weight='600'>$"
+						& FORMAT(Cash, "0.0", "en-US") & " bn</text></svg>"
+				)
+		displayFolder: Visual helpers
+		lineageTag: a47c158b-e6cb-4843-b4e8-7efa03f9d449
+		dataCategory: ImageUrl
+
 	partition _Measures = m
 		mode: import
 		source =

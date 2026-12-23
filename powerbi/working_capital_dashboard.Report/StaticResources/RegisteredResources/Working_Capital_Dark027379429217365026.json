@@ -501,22 +501,22 @@
   "visitedHyperlink": "#22D3EE",
   "textClasses": {
     "callout": {
-      "fontSize": 22,
+      "fontSize": 33,
       "fontFace": "Segoe UI Semibold",
       "color": "#F1F5F9"
     },
     "title": {
-      "fontSize": 10,
+      "fontSize": 15,
       "fontFace": "Segoe UI Semibold",
       "color": "#F1F5F9"
     },
     "header": {
-      "fontSize": 10,
+      "fontSize": 15,
       "fontFace": "Segoe UI Semibold",
       "color": "#F1F5F9"
     },
     "label": {
-      "fontSize": 9,
+      "fontSize": 13.5,
       "fontFace": "Segoe UI",
       "color": "#94A3B8"
     }
@@ -553,7 +553,7 @@
                 "color": "#F1F5F9"
               }
             },
-            "fontSize": 10,
+            "fontSize": 15,
             "fontFamily": "Segoe UI Semibold",
             "alignment": "left"
           }
@@ -565,7 +565,7 @@
                 "color": "#94A3B8"
               }
             },
-            "fontSize": 8,
+            "fontSize": 12,
             "fontFamily": "Segoe UI"
           }
         ],
@@ -596,7 +596,7 @@
                 "color": "#94A3B8"
               }
             },
-            "fontSize": 8,
+            "fontSize": 12,
             "fontFamily": "Segoe UI",
             "showAxisTitle": false,
             "gridlineShow": false,
@@ -614,7 +614,7 @@
                 "color": "#94A3B8"
               }
             },
-            "fontSize": 8,
+            "fontSize": 12,
             "fontFamily": "Segoe UI",
             "showAxisTitle": false,
             "gridlineShow": true,
@@ -639,7 +639,7 @@
                 "color": "#F1F5F9"
               }
             },
-            "fontSize": 9,
+            "fontSize": 13.5,
             "fontFamily": "Segoe UI Semibold"
           }
         ],
@@ -650,16 +650,16 @@
                 "color": "#94A3B8"
               }
             },
-            "fontSize": 8,
+            "fontSize": 12,
             "fontFamily": "Segoe UI"
           }
         ],
         "padding": [
           {
-            "top": 8,
-            "bottom": 8,
-            "left": 12,
-            "right": 12
+            "top": 12,
+            "bottom": 12,
+            "left": 18,
+            "right": 18
           }
         ]
       }
@@ -773,7 +773,7 @@
               }
             },
             "fontFamily": "Segoe UI",
-            "fontSize": 8,
+            "fontSize": 12,
             "outlineStyle": 0
           }
         ],
@@ -790,7 +790,7 @@
               }
             },
             "fontFamily": "Segoe UI",
-            "fontSize": 9,
+            "fontSize": 13.5,
             "outlineStyle": 0
           }
         ],
@@ -817,7 +817,7 @@
               }
             },
             "fontFamily": "Segoe UI",
-            "fontSize": 9,
+            "fontSize": 13.5,
             "outlineStyle": 0
           }
         ],
@@ -865,7 +865,7 @@
               }
             },
             "fontFamily": "Segoe UI",
-            "fontSize": 8,
+            "fontSize": 12,
             "outlineStyle": 0
           }
         ],
@@ -892,7 +892,7 @@
               }
             },
             "fontFamily": "Segoe UI",
-            "fontSize": 9,
+            "fontSize": 13.5,
             "outlineStyle": 0
           }
         ],
@@ -942,7 +942,7 @@
               }
             },
             "fontFamily": "Segoe UI",
-            "textSize": 8
+            "textSize": 12
           }
         ],
         "items": [
@@ -958,7 +958,7 @@
               }
             },
             "fontFamily": "Segoe UI",
-            "textSize": 10
+            "textSize": 15
           }
         ],
         "general": [
@@ -982,7 +982,7 @@
               }
             },
             "fontFamily": "Segoe UI Semibold",
-            "fontSize": 22
+            "fontSize": 33
           }
         ],
         "label": [
@@ -993,7 +993,7 @@
               }
             },
             "fontFamily": "Segoe UI",
-            "fontSize": 9
+            "fontSize": 13.5
           }
         ],
         "fillCustom": [
@@ -1028,7 +1028,57 @@
               }
             },
             "fontFamily": "Segoe UI",
-            "fontSize": 10
+            "fontSize": 15
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "image": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          }
+        ],
+        "imageScaling": [
+          {
+            "imageScalingType": "Fill"
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "title": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "shape": {
+      "*": {
+        "title": [
+          {
+            "show": false
           }
         ]
       }
