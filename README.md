@@ -3,7 +3,8 @@
 How long is cash tied up between paying suppliers and getting paid by customers?
 This project answers that question for 25 US companies in five industries over eleven
 fiscal years. A SQL pipeline in DuckDB turns 146 million rows of raw SEC filing data
-into validated working capital KPIs, benchmarks and scenarios.
+into validated working capital KPIs, benchmarks and scenarios. A
+[Power BI dashboard](#dashboard) makes the results interactive.
 
 ## Key findings
 
@@ -56,6 +57,27 @@ not a forecast. Industry peers can have different business models, and 6 of 275
 company-years are affected by later restatements (see
 [limitations](docs/methodology.md#known-limitations)).
 
+## Dashboard
+
+![Overview page of the dashboard: median CCC by industry and over time, largest changes since 2018 and excess inventory](docs/images/overview.png)
+
+| Company deep dive | Benchmark | Cash release |
+|---|---|---|
+| [![Company page with KPIs, CCC trend and driver analysis for Deckers](docs/images/company.png)](docs/images/company.png) | [![Benchmark page with a CCC heatmap and a scatter chart of DIO and DPO](docs/images/benchmark.png)](docs/images/benchmark.png) | [![Cash release page with the scenario selection and the cash released per company](docs/images/cash_release.png)](docs/images/cash_release.png) |
+| One company compared with its industry, and what drove its CCC since 2018 | All companies over eleven years, and whose suppliers finance the inventory | Cash released if inventory days fell to the industry median, the company's best year or a custom target |
+
+The Power BI report reads the result files of the SQL pipeline directly from this
+repository. Two fact tables and two dimension tables form a star schema; medians, ranks
+and scenarios are DAX measures that react to the selected year, industry and company.
+
+- **Without Power BI:** [working_capital_dashboard.pdf](powerbi/working_capital_dashboard.pdf)
+  shows all four pages for fiscal year 2025.
+- **With Power BI Desktop:** open `powerbi/working_capital_dashboard.pbip` and click
+  *Refresh* to load the data (created with the September 2026 version).
+
+The report is saved as a Power BI project (PBIP), so the data model and the pages are
+text files that can be reviewed and compared in Git.
+
 ## Companies
 
 | Retail | Tech Hardware | Automotive | Apparel & Footwear | Semiconductors |
@@ -104,6 +126,7 @@ flowchart LR
     E --> F["analysis"]
     F --> T["tests"]
     T --> O["output/*.csv"]
+    O --> P["Power BI dashboard"]
 ```
 
 | Layer | What happens | Files |
@@ -192,8 +215,9 @@ and, if they use tags that are not mapped yet, to
 
 ```
 ├── data/          download guide (raw data not included)
-├── docs/          methodology, data dictionary, validation
+├── docs/          methodology, data dictionary, validation, images
 ├── output/        results as CSV
+├── powerbi/       Power BI project and PDF export of the dashboard
 ├── scripts/       download script
 ├── seeds/         company list, tag mapping and excluded values
 └── sql/           pipeline, one folder per layer, and run_pipeline.sql
