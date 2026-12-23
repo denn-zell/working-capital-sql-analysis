@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cash conversion cycle (CCC) = DIO + DSO − DPO, in days. Lower is better.",
+                    "value": "Cash conversion cycle (CCC) = DIO + DSO − DPO, in days. Lower = less cash tied up.",
                     "textStyle": {
                       "fontFamily": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
                       "fontSize": "13.5pt",

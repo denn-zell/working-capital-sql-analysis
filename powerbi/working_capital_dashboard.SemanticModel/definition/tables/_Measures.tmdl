@@ -195,11 +195,11 @@ table _Measures
 		displayFolder: Cash release
 		lineageTag: 780c3224-4353-403d-8d02-26fde5cbd213
 
-	/// Released cash as a share of total inventory
-	measure 'Share of Inventory Released' = DIVIDE([Cash Released] * 1000000000, SUM(fact_working_capital[inventory]))
+	/// Released cash as a share of inventory. DIO is based on average balances, so the average inventory is used here too
+	measure 'Share of Inventory Released' = DIVIDE([Cash Released] * 1000000000, SUM(fact_working_capital[avg_inventory]))
 		formatString: 0.0%
 		displayFolder: Cash release
-		lineageTag: 58f2ad81-b0f4-4bed-95db-30a1eed69ccd
+		lineageTag: fd44169b-6bd6-47f7-aa59-466f51fb8409
 
 	/// Largest cash release of a single company in USD billions
 	measure 'Largest Lever Cash' = MAXX(VALUES(dim_company[ticker]), [Cash Released])
@@ -315,19 +315,6 @@ table _Measures
 		displayFolder: Labels
 		lineageTag: be2c16da-17b4-43e5-bcd8-cab7b11a6125
 
-	/// CCC in 2018 and in the selected year, shown above the driver chart
-	measure 'Driver Subtitle' =
-			VAR CurrentCCC = [Median CCC]
-			VAR BaselineCCC = CurrentCCC - [CCC vs 2018]
-			RETURN
-				IF(
-					HASONEVALUE(dim_company[ticker]) && NOT ISBLANK([CCC vs 2018]),
-					"CCC " & FORMAT(BaselineCCC, "0.0", "en-US") & " → " & FORMAT(CurrentCCC, "0.0", "en-US")
-						& " days, FY 2018 → FY " & SELECTEDVALUE(dim_fiscal_year[fiscal_year])
-				)
-		displayFolder: Labels
-		lineageTag: f49e101b-f32f-4c6b-aa05-566618d1d471
-
 	/// Subtitle of the benchmark page with the highlighted company
 	measure 'Benchmark Subtitle' =
 			VAR Highlighted = SELECTEDVALUE(highlight_company[company_name])
@@ -337,7 +324,7 @@ table _Measures
 		displayFolder: Labels
 		lineageTag: 1e58fb7f-f40e-4bb6-9d33-9d1e5a1d0ee8
 
-	/// Explains the diagonal line in the inventory vs supplier financing chart
+	/// Explains the shaded area in the inventory vs supplier financing chart
 	measure 'Supplier Financed Label' =
 			VAR Gaps =
 				FILTER(
@@ -347,15 +334,15 @@ table _Measures
 			VAR Leaders = TOPN(2, Gaps, [@gap], DESC)
 			VAR LeaderNames = CONCATENATEX(Leaders, CALCULATE(SELECTEDVALUE(dim_company[company_name])), " and ", [@gap], DESC)
 			VAR CompanyCount = COUNTROWS(Gaps)
+			VAR CompaniesText = COUNTROWS(VALUES(dim_company[ticker])) & " companies"
 			RETURN
 				IF(
 					CompanyCount > 0,
-					"Above the line (DPO > DIO), suppliers finance the entire inventory: " & CompanyCount & " of "
-						& COUNTROWS(VALUES(dim_company[ticker])) & " companies, led by " & LeaderNames & ".",
-					"No company has a DPO above its DIO."
+					CompanyCount & " of " & CompaniesText & IF(CompanyCount > 2, ", led by ", ": ") & LeaderNames,
+					"None of the " & CompaniesText & " in this selection"
 				)
 		displayFolder: Labels
-		lineageTag: 29871d7d-48af-427d-8436-9c34c01f898b
+		lineageTag: 22c9278a-869d-4f8e-af12-6fe40284b2fc
 
 	/// Number of companies in the current selection, shown right after the companies above target
 	measure 'Companies In Filter Label' = "of " & COUNTROWS(VALUES(dim_company[ticker]))
@@ -368,9 +355,9 @@ table _Measures
 		lineageTag: 41b3da29-e628-4ec8-b718-22ba23d0af22
 
 	/// Released cash as a share of inventory, as text
-	measure 'Share Released Label' = FORMAT([Share of Inventory Released], "0.0%", "en-US") & " of total inventory"
+	measure 'Share Released Label' = FORMAT([Share of Inventory Released], "0.0%", "en-US") & " of average inventory"
 		displayFolder: Labels
-		lineageTag: 3379cffb-29e5-4415-aa84-a2a2de2ca819
+		lineageTag: 792291f4-ca95-4317-a8b8-bf470c39e14c
 
 	/// Red if the CCC change raises the CCC, green if it lowers it
 	measure 'Color CCC vs 2018' =
@@ -413,15 +400,6 @@ table _Measures
 			)
 		displayFolder: Colors
 		lineageTag: 4797abee-5ec6-4e4d-b5b3-a51edda40182
-
-	/// Dark text on bright heatmap cells, cyan for the highlighted company
-	measure 'Color Heatmap Text' =
-			VAR CellCCC = [Median CCC]
-			VAR IsHighlighted = SELECTEDVALUE(dim_company[ticker]) = SELECTEDVALUE(highlight_company[ticker])
-			RETURN
-				IF(CellCCC >= 140, "#0B1120", IF(IsHighlighted, "#22D3EE", "#F1F5F9"))
-		displayFolder: Colors
-		lineageTag: 795650a5-815c-4968-9d82-8e5727388d18
 
 	/// Red for a higher CCC than in 2018, green for a lower one
 	measure 'Color Movers' = IF([CCC vs 2018] > 0, "#F87171", "#4ADE80")
@@ -473,24 +451,6 @@ table _Measures
 		formatString: 0
 		displayFolder: Visual helpers
 		lineageTag: 5990b2ae-de9a-4c2d-ba10-910ee301112b
-
-	/// Effect of inventory, receivables and payables on the CCC change since 2018
-	measure 'Driver Effect' =
-			VAR Step = SELECTEDVALUE(driver_step[step_id])
-			RETURN
-				IF(
-					HASONEVALUE(dim_company[ticker]) && HASONEVALUE(dim_fiscal_year[fiscal_year]),
-					SWITCH(
-						Step,
-						1, SUM(fact_ccc_drivers[inventory_effect]),
-						2, SUM(fact_ccc_drivers[receivables_effect]),
-						3, SUM(fact_ccc_drivers[payables_effect]),
-						[CCC vs 2018]
-					)
-				)
-		formatString: +0.0;-0.0;0.0
-		displayFolder: Visual helpers
-		lineageTag: 2137059d-3186-448f-92cf-3812e7619ade
 
 	/// Value column of the key figures table on the company page
 	measure 'Key Figure Value' =
@@ -607,12 +567,18 @@ table _Measures
 		lineageTag: f7c2359e-828d-4cff-b2d4-2100f9b7ccec
 		dataCategory: ImageUrl
 
-	/// SVG bar for the cash tied up above the industry median, the largest amount is highlighted
+	/// Bar with the excess inventory behind it, sorted by the id of the SVG
 	measure 'Excess Cash Bar' =
 			VAR Cash = [Excess Inventory Cash]
 			VAR LargestCash = MAXX(ALLSELECTED(dim_company[company_name]), [Excess Inventory Cash])
 			VAR BarWidth = MAX(DIVIDE(Cash, LargestCash) * 412, 3)
 			VAR BarColor = SUBSTITUTE([Color Excess Cash Bar], "#", "%23")
+			VAR CashLabel =
+				IF(
+					Cash >= 1,
+					"$" & FORMAT(Cash, "0.0", "en-US") & " bn",
+					"$" & FORMAT(Cash * 1000, "0", "en-US") & " m"
+				)
 			VAR SortKey = FORMAT(Cash, "00000.0000", "en-US")
 			RETURN
 				IF(
@@ -622,11 +588,11 @@ table _Measures
 						& "<rect x='0' y='4' width='" & FORMAT(BarWidth, "0.0", "en-US")
 						& "' height='16' rx='4' fill='" & BarColor & "'/>"
 						& "<text x='" & FORMAT(BarWidth + 7, "0.0", "en-US")
-						& "' y='17.7' fill='%23F1F5F9' font-family='Segoe UI' font-size='16' font-weight='600'>$"
-						& FORMAT(Cash, "0.0", "en-US") & " bn</text></svg>"
+						& "' y='17.7' fill='%23F1F5F9' font-family='Segoe UI' font-size='16' font-weight='600'>"
+						& CashLabel & "</text></svg>"
 				)
 		displayFolder: Visual helpers
-		lineageTag: a47c158b-e6cb-4843-b4e8-7efa03f9d449
+		lineageTag: ca81c36e-a4f7-4988-926f-cca66c84eb15
 		dataCategory: ImageUrl
 
 	/// Selected fiscal year, for example FY 2025
@@ -635,9 +601,9 @@ table _Measures
 		lineageTag: 4045c749-c075-44ac-88cb-57e0fa2a44cd
 
 	/// Subtitle of the company page
-	measure 'Company Subtitle' = "Selected company compared with the median of its industry, " & [Fiscal Year Label] & "."
+	measure 'Company Subtitle' = "Compared with the median of its industry, " & [Fiscal Year Label] & ". Values are rounded, so sums can differ slightly."
 		displayFolder: Labels
-		lineageTag: 6eea760f-943d-4705-aefd-2a6dcaf9b545
+		lineageTag: c0259f86-fe63-4360-92fd-dc838ad490e4
 
 	/// Note next to the driver table title
 	measure 'Driver Note' = "CCC 2018 → " & SELECTEDVALUE(dim_fiscal_year[fiscal_year]) & ", days"
@@ -696,20 +662,10 @@ table _Measures
 		displayFolder: Labels
 		lineageTag: f06080b9-5f9d-416c-a30e-209bb24a410e
 
-	/// Second line below the largest single lever
-	measure 'Largest Lever Note' = IF([Largest Lever Cash] > 0, "above its target")
-		displayFolder: Labels
-		lineageTag: 0c945665-99cb-4ba6-959b-39f1158678eb
-
 	/// Note in the header of the cash release page
 	measure 'Scenario Note' = [Fiscal Year Label] & " · scenario"
 		displayFolder: Labels
 		lineageTag: f013e6f2-d7c2-4b9b-93e1-fbca33f9c731
-
-	/// Red for companies above their target, gray for all others
-	measure 'Color Days Above Target' = IF([DIO Above Target] > 0, "#F87171", "#64748B")
-		displayFolder: Colors
-		lineageTag: 1f3d4905-ac66-4b0c-9f2d-e626267910a9
 
 	/// SVG bar for the cash released per company, companies without a gap show a short note instead
 	measure 'Cash Released Bar' =
@@ -787,6 +743,71 @@ table _Measures
 		displayFolder: Visual helpers
 		lineageTag: d934b305-32ec-4697-99df-77a218689e94
 		dataCategory: ImageUrl
+
+	/// Cyan for the highlighted company, white for all others
+	measure 'Color Heatmap Company' =
+			IF(
+				SELECTEDVALUE(dim_company[ticker]) = SELECTEDVALUE(highlight_company[ticker]),
+				"#22D3EE",
+				"#F1F5F9"
+			)
+		displayFolder: Colors
+		lineageTag: 91cd1c02-7320-43ad-8fa8-d5b95c7c4728
+
+	/// One heatmap row as SVG: the cells of all fiscal years, with a frame for the highlighted company
+	measure 'CCC Heatmap Row' =
+			VAR CompanyIndustry = SELECTEDVALUE(dim_company[industry])
+			VAR IndustryPosition = COUNTROWS(FILTER(ALL(dim_company[industry]), dim_company[industry] <= CompanyIndustry))
+			VAR CurrentCCC = CALCULATE([Median CCC], REMOVEFILTERS(dim_fiscal_year), dim_fiscal_year[fiscal_year] = 2025)
+			VAR IsHighlighted = SELECTEDVALUE(dim_company[ticker]) = SELECTEDVALUE(highlight_company[ticker])
+			VAR HighlightFrame =
+				IF(
+					IsHighlighted,
+					"<rect x='0.8' y='0.8' width='463.4' height='23.4' rx='5' fill='none' stroke='%2322D3EE' stroke-width='1.5'/>",
+					""
+				)
+			// sorts by industry and then by the CCC of 2025
+			VAR SortKey = FORMAT(IndustryPosition, "0", "en-US") & "-" & FORMAT(CurrentCCC + 1000, "0000.0", "en-US")
+			VAR HeatmapCells = CONCATENATEX(ALL(dim_fiscal_year[fiscal_year]), [Heatmap Cell], "")
+			RETURN
+				IF(
+					NOT ISBLANK(CurrentCCC),
+					"data:image/svg+xml;utf8,<svg id='c" & SortKey
+						& "' xmlns='http://www.w3.org/2000/svg' width='465' height='25' viewBox='0 0 465 25' font-family='Segoe UI' font-size='15'>"
+						& HeatmapCells & HighlightFrame & "</svg>"
+				)
+		displayFolder: Visual helpers
+		lineageTag: 830dd8f1-a2dc-46c6-9310-fa4ca4bdb663
+		dataCategory: ImageUrl
+
+	/// One cell of the heatmap as SVG, colored by the CCC
+	measure 'Heatmap Cell' =
+			VAR CellCCC = [Median CCC]
+			VAR CellLeft = (SELECTEDVALUE(dim_fiscal_year[fiscal_year]) - 2015) * 42 + 3
+			// cyan gets stronger up to 260 days, green for a negative CCC up to -75 days
+			VAR CellOpacity = IF(CellCCC >= 0, MIN(CellCCC / 260, 1), MIN(CellCCC / -75, 1))
+			VAR CellColor = IF(CellCCC >= 0, "%2322D3EE", "%231F7A55")
+			VAR CellTextColor = IF(CellCCC >= 140, "%230B1120", "%23F1F5F9")
+			RETURN
+				IF(
+					NOT ISBLANK(CellCCC),
+					"<rect x='" & FORMAT(CellLeft, "0", "en-US") & "' y='1.5' width='39' height='22' rx='4' fill='" & CellColor
+						& "' fill-opacity='" & FORMAT(CellOpacity, "0.00", "en-US") & "'/>"
+						& "<text x='" & FORMAT(CellLeft + 19.5, "0.0", "en-US") & "' y='17.8' text-anchor='middle' fill='" & CellTextColor & "'>"
+						& FORMAT(ROUND(CellCCC, 0) + 0, "0", "en-US") & "</text>"
+				)
+		displayFolder: Visual helpers
+		lineageTag: 088920f5-d9ac-4941-b961-33c265eaad98
+
+	/// Full company name for the tooltip of the scatter chart
+	measure 'Company Name' = SELECTEDVALUE(dim_company[company_name])
+		displayFolder: Labels
+		lineageTag: 72a57a6e-e416-4bb7-a5c2-228d66289115
+
+	/// Second line of the tooltip, for example LULU · Apparel & Footwear · FY 2025
+	measure 'Tooltip Subtitle' = SELECTEDVALUE(dim_company[ticker]) & " · " & SELECTEDVALUE(dim_company[industry]) & " · " & [Fiscal Year Label]
+		displayFolder: Labels
+		lineageTag: 055cb39e-7462-4423-b178-cceb653bef6b
 
 	partition _Measures = m
 		mode: import

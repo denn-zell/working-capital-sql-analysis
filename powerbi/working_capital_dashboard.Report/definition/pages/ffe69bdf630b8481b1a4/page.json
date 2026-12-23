@@ -4,5 +4,22 @@
   "displayName": "Benchmark",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "5d2ff835b30373daaf23",
+      "target": "ba09b63d3195a83d043f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f3c880e3647468683696",
+      "target": "ba09b63d3195a83d043f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2a5c8a197d2d0c966eb0",
+      "target": "ba09b63d3195a83d043f",
+      "type": "NoFilter"
+    }
+  ]
 }
